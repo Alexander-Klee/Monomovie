@@ -51,7 +51,7 @@ private val dateFormatter = DateTimeFormatter.ofPattern("dd. MMMM yyyy")
 context(jellyfinItems: JellyfinItems)
 fun FlowContent.WatchedMovieList(movies: List<Watched.Item>) = MovieList(
     JsCall.SetupSse(SseEvent.Mode.WATCHED),
-    classes = "movie-list movie-grid grid is-auto-fill",
+    classes = "movie-list",
 ) {
     val items = movies
         .groupBy { it.watchedAt.toLocalDateTime(Environment.timezone) }
