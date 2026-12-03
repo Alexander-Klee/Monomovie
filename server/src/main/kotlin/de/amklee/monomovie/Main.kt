@@ -141,10 +141,10 @@ fun KtorRoute.miscRoutes() {
         call.respondHtml {
             context(JellyfinClient.getItems()) {
                 HtmlTemplate("Watched Movies") {
+                    h1(classes = "is-sr-only") { +"Watched Movies" }
                     if (watchedMovies.isEmpty()) {
-                        p(classes = "notification") { +"No watched movies found" }
+                        p(classes = "notification") { +"Nothing watched yet." }
                     } else {
-                        h1(classes = "title is-3") { +"Watched Movies:" }
                         WatchedMovieList(watchedMovies)
                     }
                 }

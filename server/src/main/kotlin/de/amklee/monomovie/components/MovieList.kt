@@ -1,18 +1,12 @@
 package de.amklee.monomovie.components
 
 import de.amklee.monomovie.Environment
-import de.amklee.monomovie.R
 import de.amklee.monomovie.db.Watched
-import de.amklee.monomovie.dto.JellyfinItems
-import de.amklee.monomovie.dto.JsCall
-import de.amklee.monomovie.dto.Movie
-import de.amklee.monomovie.dto.MovieItemUI
-import de.amklee.monomovie.dto.SseEvent
+import de.amklee.monomovie.dto.*
 import de.amklee.monomovie.pages.RouletteCachedMovie
 import java.time.format.DateTimeFormatter
 import kotlin.uuid.Uuid
-import kotlinx.datetime.toJavaLocalDateTime
-import kotlinx.datetime.toLocalDateTime
+import kotlinx.datetime.*
 import kotlinx.html.*
 
 context(jellyfinItems: JellyfinItems)
@@ -45,24 +39,41 @@ fun FlowContent.SearchMovieList(title: String) = MovieList(
     MovieListSentinel()
 }
 
-private val dateFormatter = DateTimeFormatter.ofPattern("dd. MMMM yyyy")
+private val monthFormatter = DateTimeFormatter.ofPattern("MMMM yyyy")
+private val watchedDateFormatter = DateTimeFormatter.ofPattern("d. MMM")
+
+private data class Moat(val year: Int, val month: Month) : Comparable<Moat> {
+    override fun compareTo(other: Moat): Int = compareValuesBy(this, other, { it.year }, { it.month })
+
+    fun toJava() = java.time.YearMonth.of(year, month.toJavaMonth())
+}
+private val LocalDateTime.moat get() = Moat(year, month)
 
 @HtmlTagMarker
 context(jellyfinItems: JellyfinItems)
 fun FlowContent.WatchedMovieList(movies: List<Watched.Item>) = MovieList(
     JsCall.SetupSse(SseEvent.Mode.WATCHED),
-    classes = "movie-list",
+    classes = "movie-list watched-list",
 ) {
     val items = movies
-        .groupBy { it.watchedAt.toLocalDateTime(Environment.timezone) }
+        .groupBy { it.watchedAt.toLocalDateTime(Environment.timezone).moat }
         .entries
         .sortedByDescending { it.key }
-    for ((date, movies) in items) {
-        li(classes = "watched-date") {
-            +date.toJavaLocalDateTime().format(dateFormatter)
-        }
-        for (movie in movies) {
-            MovieListItem(MovieItemUI(movie.item))
+
+    for ((month, monthMovies) in items) {
+        li(classes = "watched-month") {
+            h2(classes = "watched-month-title") {
+                +month.toJava().format(monthFormatter)
+            }
+            ul(classes = "watched-movies") {
+                for (movie in monthMovies) {
+                    val watchedAt = movie.watchedAt.toLocalDateTime(Environment.timezone)
+                    WatchedMovieListItem(
+                        movie = MovieItemUI(movie.item),
+                        dateLabel = watchedAt.toJavaLocalDateTime().format(watchedDateFormatter),
+                    )
+                }
+            }
         }
     }
 }

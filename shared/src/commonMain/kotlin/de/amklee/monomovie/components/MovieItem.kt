@@ -208,6 +208,45 @@ fun UL.MovieListItem(movie: MovieItemUI) {
 
 @OptIn(ExperimentalKotlinxHtmlApi::class)
 @HtmlTagMarker
+fun UL.WatchedMovieListItem(movie: MovieItemUI, dateLabel: String? = null) {
+    li(classes = "watched-movie") {
+        span(classes = "watched-movie-poster") {
+            if (movie.posterUrl.isNullOrBlank()) dataset["error"] = true.toString()
+            div(classes = "watched-movie-poster-placeholder") {
+                ImagePlaceholderSvg()
+            }
+            if (movie.posterUrl.isNullOrBlank()) return@span
+            img(classes = "watched-movie-poster-img img-fallback-placeholder", src = movie.posterUrl, alt = "") {
+            }
+        }
+
+        div(classes = "watched-movie-details") {
+            span(classes = "watched-movie-title") { +movie.title }
+            movie.originalReleaseYear?.let { span(classes = "watched-movie-year") { +it.toString() } }
+        }
+
+        if (dateLabel != null) {
+            time(classes = "watched-movie-date") { +dateLabel }
+        }
+
+        val movieId = movie.id ?: return@li
+        CustomToggleButton(
+            classes = "watched-movie-unwatch",
+            initialState = true,
+            checkedBody = { EyeIconSvg() },
+            checkAction = JsCall.SetWatched(movieId, false),
+            uncheckedBody = { EyePlusIconSvg() },
+            uncheckAction = JsCall.SetWatched(movieId, true),
+        ) {
+            id = "watched-$movieId"
+            title = "Toggle watched"
+            attributes["aria-label"] = "Toggle watched status for ${movie.title}"
+        }
+    }
+}
+
+@OptIn(ExperimentalKotlinxHtmlApi::class)
+@HtmlTagMarker
 fun UL.MovieListSentinel() {
     li(classes = "movie-list-item") {
         id = "infinite-sentinel"

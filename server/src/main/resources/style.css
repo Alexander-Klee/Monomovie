@@ -166,11 +166,6 @@ a.external::after {
     width: 28px;
 }
 
-.movie-grid .watched-date {
-    grid-column: 1 / -1;
-    margin: 1rem 0 0;
-}
-
 .hidden-movie-action-bar-element {
     display: flex;
     opacity: 0.7;
@@ -454,10 +449,166 @@ a.external::after {
 }
 
 
-.watched-date {
-    font-size: 1.5rem;
-    margin: 0.2rem 0 0.5rem 1rem;
-    color: var(--text-color);
+/* WATCHED LIST */
+
+.watched-list {
+    max-width: 48rem;
+    margin-inline: auto;
+}
+
+.watched-month + .watched-month {
+    margin-top: 1.75rem;
+}
+
+.watched-month-title {
+    margin: 0 0 0.35rem;
+    padding: 0 0 0.35rem;
+    border-bottom: 1px solid var(--bulma-border-weak);
+    color: var(--bulma-text-weak);
+    font-size: var(--bulma-size-small);
+    font-weight: var(--bulma-weight-semibold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.watched-movies {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.watched-movie {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 3.75rem;
+    padding: 0.55rem 0.35rem;
+    border-radius: var(--bulma-radius);
+    transition: background-color 0.15s;
+}
+
+.watched-movie:hover {
+    background: var(--bulma-scheme-main-bis);
+}
+
+.watched-movie + .watched-movie {
+    border-top: 1px solid var(--bulma-border-weak);
+}
+
+.watched-movie-poster {
+    position: relative;
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: calc(var(--bulma-radius) * 0.75);
+    background: var(--bulma-scheme-main-ter);
+}
+
+.watched-movie-poster-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.watched-movie-poster-placeholder {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: var(--bulma-text-weak);
+}
+
+.watched-movie-poster-placeholder svg {
+    width: 60%;
+    height: 60%;
+}
+
+.watched-movie-poster[data-error="true"] .watched-movie-poster-placeholder {
+    display: flex;
+}
+
+.watched-movie-poster[data-error="true"] .watched-movie-poster-img {
+    display: none;
+}
+
+.watched-movie-details {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.watched-movie-title {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--bulma-text);
+    font-size: var(--bulma-size-normal);
+    font-weight: var(--bulma-weight-medium);
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.watched-movie-year,
+.watched-movie-date {
+    flex: 0 0 auto;
+    color: var(--bulma-text-weak);
+    font-size: var(--bulma-size-small);
+    font-variant-numeric: tabular-nums;
+}
+
+.watched-movie-unwatch {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: none;
+    border-radius: var(--bulma-radius);
+    background: none;
+    color: var(--bulma-text-weak);
+    cursor: pointer;
+    opacity: 0.45;
+    transition: opacity 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.watched-movie:hover .watched-movie-unwatch,
+.watched-movie-unwatch:focus-visible {
+    opacity: 1;
+}
+
+.watched-movie-unwatch:hover {
+    background: var(--bulma-scheme-main-ter);
+    color: var(--bulma-text);
+}
+
+.watched-movie-unwatch svg {
+    display: block;
+    width: 1em;
+    height: 1em;
+}
+
+@media (max-width: 480px) {
+    .watched-movie {
+        min-height: 4rem;
+        padding-block: 0.65rem;
+    }
+
+    .watched-movie-poster {
+        flex-basis: 2.75rem;
+        width: 2.75rem;
+    }
+
+    .watched-movie-year {
+        display: none;
+    }
 }
 
 .search-icon {
