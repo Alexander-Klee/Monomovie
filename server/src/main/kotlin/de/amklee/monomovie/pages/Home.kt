@@ -12,7 +12,6 @@ import kotlinx.html.*
 @HtmlTagMarker
 context(jellyfinItems: JellyfinItems, resourcesFormat: ResourcesFormat)
 fun FlowContent.HomePage(movies: List<Movie>) {
-    SearchBar("")
     h1(classes = "title is-3") { +"Bookmarked Movies:" }
     if (movies.isEmpty()) {
         p(classes = "notification") { +"No bookmarked movies found" }

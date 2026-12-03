@@ -615,6 +615,21 @@ a.external::after {
     width: 1.5em;
 }
 
+.navbar-search-item {
+    min-width: 0;
+}
+
+.navbar-search {
+    width: 100%;
+    max-width: 24rem;
+}
+
+@media screen and (min-width: 1024px) {
+    .navbar-search {
+        width: 20rem;
+    }
+}
+
 /* ROULETTE */
 
 .roulette-weight-container {

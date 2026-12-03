@@ -3,12 +3,14 @@ package de.amklee.monomovie
 import de.amklee.monomovie.browser.IntersectionObserver
 import de.amklee.monomovie.browser.IntersectionObserverInit
 import de.amklee.monomovie.components.MovieListItem
+import de.amklee.monomovie.components.SelectableMovieListItem
 import de.amklee.monomovie.dto.MoreSearchResultsResponse
 import de.amklee.monomovie.util.MmvHttpClient
 import de.amklee.monomovie.util.ful
 import io.ktor.client.call.*
 import io.ktor.client.request.*
 import io.ktor.http.*
+import kotlin.uuid.Uuid
 import kotlinx.browser.document
 import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.Mutex
@@ -17,7 +19,7 @@ import kotlinx.html.h3
 import org.w3c.dom.HTMLElement
 import org.w3c.dom.HTMLUListElement
 
-class SearchInfiniteScroll(private val title: String) {
+class SearchInfiniteScroll(private val title: String, private val shareId: Uuid? = null) {
     private val client = MmvHttpClient()
     private var state: State = State.Initial
 
@@ -97,6 +99,7 @@ class SearchInfiniteScroll(private val title: String) {
                     path("search", "results")
                     parameters["title"] = this@SearchInfiniteScroll.title
                     state.lastCursor?.let { parameters["cursor"] = it }
+                    this@SearchInfiniteScroll.shareId?.let { parameters["shareId"] = it.toString() }
                 }
             }
 
@@ -109,12 +112,16 @@ class SearchInfiniteScroll(private val title: String) {
             val filteredMovies = movies.movies.filterKeys { document.getElementById("movie-item-$it") == null }.values
             val moviesToUse = filteredMovies.ifEmpty { movies.movies.values }.toList()
 
-            moviesToUse.asReversed().forEach {
+            moviesToUse.asReversed().forEach { movie ->
                 sentinel.insertAdjacentElement(
                     "beforebegin",
                     document.create {
                         ful {
-                            MovieListItem(it)
+                            if (shareId == null) {
+                                MovieListItem(movie)
+                            } else {
+                                SelectableMovieListItem(movie)
+                            }
                         }
                     },
                 )

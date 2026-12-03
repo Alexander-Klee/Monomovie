@@ -67,11 +67,15 @@ fun KtorRoute.miscRoutes() {
     get<Route.Search> { r ->
         call.respondHtml {
             val empty = r.title.isBlank()
-            HtmlTemplate(if (empty) "Search" else "$r.title Search") {
+            HtmlTemplate(
+                if (empty) "Search" else "$r.title Search",
+                searchTitle = r.title,
+                shareId = r.shareId,
+            ) {
                 if (empty) {
                     EmptySearchPage()
                 } else {
-                    SearchPage(r.title)
+                    SearchPage(r.title, r.shareId)
                 }
             }
         }

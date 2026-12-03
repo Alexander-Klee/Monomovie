@@ -5,11 +5,12 @@ import de.amklee.monomovie.Route
 import de.amklee.monomovie.dto.JsCall
 import de.amklee.monomovie.util.href
 import io.ktor.resources.serialization.ResourcesFormat
+import kotlin.uuid.Uuid
 import kotlinx.html.*
 
 @HtmlTagMarker
 context(resourcesFormat: ResourcesFormat)
-inline fun HTML.HtmlTemplate(title: String, body: FlowContent.() -> Unit) {
+inline fun HTML.HtmlTemplate(title: String, searchTitle: String = "", shareId: Uuid? = null, body: FlowContent.() -> Unit) {
     val title: String = if (title.endsWith("Monomovie")) title else "$title - Monomovie"
     head {
         meta(charset = "utf-8")
@@ -41,7 +42,7 @@ inline fun HTML.HtmlTemplate(title: String, body: FlowContent.() -> Unit) {
     }
     body {
         JsCall(JsCall.InjectTopButton)
-        NavBar()
+        NavBar(searchTitle = searchTitle, shareId = shareId)
 
         main(classes = "section") {
             id = "main"
@@ -53,10 +54,9 @@ inline fun HTML.HtmlTemplate(title: String, body: FlowContent.() -> Unit) {
     }
 }
 
-@OptIn(ExperimentalKotlinxHtmlApi::class)
 @HtmlTagMarker
 context(resourcesFormat: ResourcesFormat)
-fun FlowContent.NavBar() {
+fun FlowContent.NavBar(searchTitle: String = "", shareId: Uuid? = null) {
     nav(classes = "navbar") {
         role = "navigation"
 
@@ -94,11 +94,39 @@ fun FlowContent.NavBar() {
                     }
                 }
             }
+
+            div(classes = "navbar-end") {
+                div(classes = "navbar-item navbar-search-item") {
+                    SearchBar(searchTitle, shareId)
+                }
+            }
         }
     }
 
     label(classes = "menu-overlay") {
         htmlFor = "menu-toggle"
+    }
+}
+
+@HtmlTagMarker
+context(resourcesFormat: ResourcesFormat)
+fun FlowContent.SearchBar(title: String, shareId: Uuid? = null) {
+    getForm(action = href(Route.Search(shareId = shareId)), classes = "control has-icons-left navbar-search") {
+        if (shareId != null) {
+            input(type = InputType.hidden, name = "shareId") {
+                value = shareId.toString()
+            }
+        }
+        textInput(name = "title", classes = "input") {
+            autoFocus = true
+            placeholder = "Search for a movie…"
+            value = title
+            attributes["aria-label"] = "Search for a movie"
+        }
+        button(classes = "icon is-small is-left", type = ButtonType.submit) {
+            attributes["aria-label"] = "Search"
+            SearchIconSvg()
+        }
     }
 }
 

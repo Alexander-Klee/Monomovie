@@ -12,7 +12,7 @@ class Route {
     data class SseStream(val parent: Route = Route())
 
     @Resource("/search")
-    class Search(val parent: Route = Route(), val title: String = "") {
+    class Search(val parent: Route = Route(), val title: String = "", val shareId: Uuid? = null) {
         @Resource("results")
         class Results(val parent: Search, val cursor: String = "")
     }

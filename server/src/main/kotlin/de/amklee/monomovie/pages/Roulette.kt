@@ -120,7 +120,6 @@ fun FlowContent.RoulettePage(movies: Collection<RouletteCachedMovie>, shareId: U
 @HtmlTagMarker
 context(jellyfinItems: JellyfinItems, resourcesFormat: ResourcesFormat)
 fun FlowContent.SharedRouletteSelectionPage(movies: List<Movie>, shareId: Uuid) {
-    SearchBar("")
     h1(classes = "title is-3") { +"Shared Roulette:" }
     if (movies.isEmpty()) {
         p(classes = "notification") { +"No bookmarked movies found" }

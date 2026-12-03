@@ -33,7 +33,7 @@ sealed interface JsCall {
 
     @Serializable
     @SerialName("setupInfiniteScroll")
-    data class SetupSearchInfiniteScroll(val title: String) : JsCall
+    data class SetupSearchInfiniteScroll(val title: String, val shareId: Uuid? = null) : JsCall
 
     fun toJsString(): String = "window.monomovie(${Json.encodeToString(this)});"
 }

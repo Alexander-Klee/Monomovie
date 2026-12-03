@@ -31,9 +31,9 @@ inline fun FlowContent.MovieList(vararg calls: JsCall, classes: String = "movie-
 }
 
 @HtmlTagMarker
-fun FlowContent.SearchMovieList(title: String) = MovieList(
+fun FlowContent.SearchMovieList(title: String, shareId: Uuid? = null) = MovieList(
     JsCall.SetupSse(SseEvent.Mode.SEARCH),
-    JsCall.SetupSearchInfiniteScroll(title),
+    JsCall.SetupSearchInfiniteScroll(title, shareId),
 ) {
     id = "infinite-list"
     MovieListSentinel()
