@@ -67,11 +67,15 @@ fun KtorRoute.miscRoutes() {
     get<Route.Search> { r ->
         call.respondHtml {
             val empty = r.title.isBlank()
-            HtmlTemplate(if (empty) "Search" else "$r.title Search") {
+            HtmlTemplate(
+                if (empty) "Search" else "$r.title Search",
+                searchTitle = r.title,
+                shareId = r.shareId,
+            ) {
                 if (empty) {
                     EmptySearchPage()
                 } else {
-                    SearchPage(r.title)
+                    SearchPage(r.title, r.shareId)
                 }
             }
         }
@@ -141,10 +145,10 @@ fun KtorRoute.miscRoutes() {
         call.respondHtml {
             context(JellyfinClient.getItems()) {
                 HtmlTemplate("Watched Movies") {
+                    h1(classes = "is-sr-only") { +"Watched Movies" }
                     if (watchedMovies.isEmpty()) {
-                        p { +"No watched movies found" }
+                        p(classes = "notification") { +"Nothing watched yet." }
                     } else {
-                        h1 { +"Watched Movies:" }
                         WatchedMovieList(watchedMovies)
                     }
                 }

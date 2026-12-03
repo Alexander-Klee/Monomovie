@@ -1,7 +1,7 @@
 package de.amklee.monomovie.pages
 
-import de.amklee.monomovie.R
 import de.amklee.monomovie.Route
+import de.amklee.monomovie.components.RouletteSelectionButton
 import de.amklee.monomovie.components.SearchMovieList
 import de.amklee.monomovie.components.invoke
 import de.amklee.monomovie.dto.JellyfinItems
@@ -10,40 +10,31 @@ import de.amklee.monomovie.dto.MovieItemUI
 import de.amklee.monomovie.service.CachedMovies
 import de.amklee.monomovie.util.href
 import io.ktor.resources.serialization.ResourcesFormat
+import kotlin.uuid.Uuid
 import kotlinx.html.*
 
 @HtmlTagMarker
 context(resourcesFormat: ResourcesFormat)
-fun FlowContent.SearchBar(title: String) {
-    div(classes = "search-bar") {
-        getForm(action = href(Route.Search())) {
-            button(classes = "search-button", type = ButtonType.submit) {
-                unsafe { +R.graphics.svg.searchSvg }
-            }
-            textInput(name = "title", classes = "search-input") {
-                autoFocus = true
-                placeholder = "Search for a movie…"
-                value = title
-            }
-        }
-    }
-}
-
-@HtmlTagMarker
-context(resourcesFormat: ResourcesFormat)
 fun FlowContent.EmptySearchPage() {
-    SearchBar("")
-    p { +"Please enter a title to search for." }
+    p(classes = "notification") { +"Please enter a title to search for." }
 }
 
 @HtmlTagMarker
 context(resourcesFormat: ResourcesFormat)
-fun FlowContent.SearchPage(title: String) {
-    SearchBar(title)
-    h4 {
+fun FlowContent.SearchPage(title: String, shareId: Uuid? = null) {
+    h4(classes = "title is-4") {
         +"Search Results:"
     }
-    SearchMovieList(title)
+    if (shareId == null) {
+        SearchMovieList(title)
+    } else {
+        postForm(action = href(Route.Roulette.Voting(shareId = shareId)), classes = "roulette-form") {
+            div(classes = "sticky-action-row") {
+                RouletteSelectionButton(label = "Add to Roulette", minSelection = 1)
+            }
+            SearchMovieList(title, shareId)
+        }
+    }
 }
 
 @HtmlTagMarker

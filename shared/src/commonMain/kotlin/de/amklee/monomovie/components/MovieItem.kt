@@ -129,7 +129,7 @@ fun FlowContent.YearDurationInfo(movie: MovieItemUI) {
 @OptIn(ExperimentalKotlinxHtmlApi::class)
 @HtmlTagMarker
 fun FlowContent.MovieItem(movie: MovieItemUI, showOffers: Boolean = true, extraElements: FlowContent.() -> Unit = {}) {
-    div(classes = "movie-item bookmark-container") {
+    div(classes = "movie-item bookmark-container card") {
         id = "movie-item-${movie.id}"
         BookmarkSquareIconSvg("bookmark-icon") {
             id = "bookmark-${movie.id}"
@@ -203,6 +203,45 @@ fun FlowContent.MovieItem(movie: MovieItemUI, showOffers: Boolean = true, extraE
 fun UL.MovieListItem(movie: MovieItemUI) {
     li(classes = "movie-list-item") {
         MovieItem(movie)
+    }
+}
+
+@OptIn(ExperimentalKotlinxHtmlApi::class)
+@HtmlTagMarker
+fun UL.WatchedMovieListItem(movie: MovieItemUI, dateLabel: String? = null) {
+    li(classes = "watched-movie") {
+        span(classes = "watched-movie-poster") {
+            if (movie.posterUrl.isNullOrBlank()) dataset["error"] = true.toString()
+            div(classes = "watched-movie-poster-placeholder") {
+                ImagePlaceholderSvg()
+            }
+            if (movie.posterUrl.isNullOrBlank()) return@span
+            img(classes = "watched-movie-poster-img img-fallback-placeholder", src = movie.posterUrl, alt = "") {
+            }
+        }
+
+        div(classes = "watched-movie-details") {
+            span(classes = "watched-movie-title") { +movie.title }
+            movie.originalReleaseYear?.let { span(classes = "watched-movie-year") { +it.toString() } }
+        }
+
+        if (dateLabel != null) {
+            time(classes = "watched-movie-date") { +dateLabel }
+        }
+
+        val movieId = movie.id ?: return@li
+        CustomToggleButton(
+            classes = "watched-movie-unwatch",
+            initialState = true,
+            checkedBody = { EyeIconSvg() },
+            checkAction = JsCall.SetWatched(movieId, false),
+            uncheckedBody = { EyePlusIconSvg() },
+            uncheckAction = JsCall.SetWatched(movieId, true),
+        ) {
+            id = "watched-$movieId"
+            title = "Toggle watched"
+            attributes["aria-label"] = "Toggle watched status for ${movie.title}"
+        }
     }
 }
 

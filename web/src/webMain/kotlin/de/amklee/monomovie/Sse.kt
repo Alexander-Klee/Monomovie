@@ -2,6 +2,7 @@ package de.amklee.monomovie
 
 import de.amklee.monomovie.components.MovieListItem
 import de.amklee.monomovie.components.SelectableMovieListItem
+import de.amklee.monomovie.components.WatchedMovieListItem
 import de.amklee.monomovie.dto.SseEvent
 import de.amklee.monomovie.util.MmvHttpClient
 import de.amklee.monomovie.util.ful
@@ -56,10 +57,10 @@ class Sse(private val mode: SseEvent.Mode) {
         console.log("Prepending new movie to list: ${event.movie.title} (${event.movie.id})")
         bookmarkList.prepend {
             ful {
-                if (mode == SseEvent.Mode.OVERVIEW) {
-                    SelectableMovieListItem(event.movie)
-                } else {
-                    MovieListItem(event.movie)
+                when (mode) {
+                    SseEvent.Mode.OVERVIEW -> SelectableMovieListItem(event.movie)
+                    SseEvent.Mode.WATCHED -> WatchedMovieListItem(event.movie)
+                    else -> MovieListItem(event.movie)
                 }
             }
         }

@@ -1,81 +1,44 @@
 :root {
-    --primary-color: #fff;
-    --secondary-color: #f4f4f4;
-    --secondary-highlight-color: #e0e0e0;
-    --text-color: #333;
-    --text-color-light: #555;
-    --text-color-disabled: #bbb;
-    --border-color: #ddd;
-    --border-color-primary: #aaa;
-    --border-color-highlight: rgba(255, 20, 0, 0.8);
+    --bulma-primary-h: 223deg;
+    --bulma-primary-l: 88%;
+    --bulma-success-s: 88%;
+    --bulma-danger-l: 68%;
+    --bulma-scheme-h: 55;
+    --bulma-scheme-s: 0%;
+    --bulma-light-l: 100%;
+    --border-color-highlight: var(--bulma-text) !important;
+
+    --bulma-radius: 0.25rem;
+    --bulma-radius-medium: 0.35em;
+    --bulma-radius-large: 0.5rem;
+
+    --primary-color: var(--bulma-scheme-main);
+    --secondary-color: var(--bulma-scheme-main-bis);
+    --secondary-highlight-color: var(--bulma-scheme-main-ter);
+    --text-color: var(--bulma-text);
+    --text-color-light: var(--bulma-text-weak);
+    --text-color-disabled: var(--bulma-text-weak);
+    --border-color: var(--bulma-border-weak);
+    --border-color-primary: var(--bulma-border);
+    --border-color-highlight: var(--bulma-danger);
 
     --border-radius: 12px;
     --border-width: 1px;
-
     --movie-action-bar-offset: 3.5em;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --primary-color: #121212;
-        --secondary-color: #1e1e1e;
-        --secondary-highlight-color: #2c2c2c;
-        --text-color: #fff;
-        --text-color-light: #bbb;
-        --text-color-disabled: #555;
-        --border-color: #444;
-        --border-color-primary: #fff;
-        --border-color-highlight: rgba(255, 20, 0, 0.5);
-    }
 }
 
 html, body {
     height: 100%;
     margin: 0;
     padding: 0;
-    background-color: var(--primary-color);
-    font-family: "Segoe UI", sans-serif;
 }
 
 input {
     font: inherit; /* Some browsers like to use a different font here. Avoid that. */
 }
 
-body {
-    display: flex;
-    min-height: 100vh;
-    box-sizing: border-box;
-    justify-content: center;
-    overflow: hidden;
-}
-
 main {
-    --main-padding: 1em;
-    margin: 0 auto;
-    padding: var(--main-padding);
-    background: var(--primary-color);
-    overflow: auto;
-    flex: auto;
-    justify-content: center;
-    display: flex;
-}
-
-.content {
-    display: flex;
-    flex-direction: column;
-    width: fit-content;
-    max-width: min(60em, 85%);
-}
-
-.content:has(.movie-list) {
-    width: 100%;
-}
-
-
-h1 {
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
-    color: var(--text-color);
+    --main-padding: 1.5rem;
 }
 
 .sticky-action-row {
@@ -106,7 +69,101 @@ a.external::after {
     list-style: none;
     margin: 0;
     padding: 0 0 1em;
-    /*max-width: 50em;*/
+}
+
+/* Poster-card grid for the bookmark and watched lists. */
+.movie-grid {
+    --bulma-grid-column-min: 12.0rem;
+    --bulma-grid-gap: 1.25rem;
+}
+
+.movie-grid > .movie-list-item {
+    display: block;
+    min-height: 0;
+    max-width: none;
+}
+
+.movie-grid > .movie-list-item > label {
+    display: block;
+    height: 100%;
+}
+
+.movie-grid .movie-item {
+    flex-direction: column;
+    height: 100%;
+    margin-bottom: 0;
+    overflow: hidden;
+}
+
+.movie-grid .movie-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    --poster-clip: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.movie-grid .movie-poster-img {
+    height: 100%;
+    margin: 0;
+}
+
+.movie-grid .movie-action-container {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    height: auto;
+    width: auto;
+    margin-top: 0;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.movie-grid .movie-action-bar {
+    flex-direction: row;
+}
+
+.movie-grid .eye-button {
+    width: 2.25em;
+    height: 2.25em;
+}
+
+.movie-grid .bookmark-icon {
+    right: 0.5rem;
+    width: 1.5em;
+    height: calc(1.5em * 720/560);
+    margin-left: 0;
+}
+
+.movie-grid .movie-details {
+    margin: 0;
+    padding: 0.75rem 0.75rem 0.25rem;
+}
+
+.movie-grid .movie-title-bar {
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.movie-grid .movie-title {
+    font-size: 1rem;
+}
+
+.movie-grid .movie-rating-container {
+    justify-content: flex-start;
+    gap: 0.5rem;
+}
+
+.movie-grid .movie-short-description {
+    display: none;
+}
+
+.movie-grid .movie-offers {
+    max-width: none;
+    margin: auto 0 0;
+    padding: 0.5rem 0.75rem 0.75rem;
+}
+
+.movie-grid .offer-icon {
+    width: 28px;
 }
 
 .hidden-movie-action-bar-element {
@@ -382,65 +439,198 @@ a.external::after {
 }
 
 
-table, th, td {
-    padding: 0.5rem;
-}
-table {
-    /*border-collapse: collapse;*/
-    width: 100%;
-}
-
 .offer-td {
     display: flex;
 }
 
 .offerType-td {
     width: 1em;
-    padding: 1em 1em;
-}
-
-td, th {
-    background-color: var(--secondary-color);
-    color: var(--text-color);
-    text-align: left;
-}
-
-
-.watched-date {
-    font-size: 1.5rem;
-    margin: 0.2rem 0 0.5rem 1rem;
-    color: var(--text-color);
-}
-
-/* ROULETTE */
-
-.roulette-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--secondary-color);
-    color: var(--text-color);
-    border: 1px solid var(--border-color-primary);
-    border-radius: 12px;
-    padding: 0.5rem 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    margin-bottom: 1rem;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-    text-decoration: none;
     white-space: nowrap;
 }
 
-.roulette-button:hover {
-    background-color: var(--secondary-highlight-color);
+
+/* WATCHED LIST */
+
+.watched-list {
+    max-width: 48rem;
+    margin-inline: auto;
 }
 
-.roulette-button:disabled {
-    background-color: var(--secondary-color);
-    color: var(--text-color-disabled);
-    border: 1px solid var(--border-color);
-    cursor: not-allowed;
+.watched-month + .watched-month {
+    margin-top: 1.75rem;
 }
+
+.watched-month-title {
+    margin: 0 0 0.35rem;
+    padding: 0 0 0.35rem;
+    border-bottom: 1px solid var(--bulma-border-weak);
+    color: var(--bulma-text-weak);
+    font-size: var(--bulma-size-small);
+    font-weight: var(--bulma-weight-semibold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.watched-movies {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.watched-movie {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 3.75rem;
+    padding: 0.55rem 0.35rem;
+    border-radius: var(--bulma-radius);
+    transition: background-color 0.15s;
+}
+
+.watched-movie:hover {
+    background: var(--bulma-scheme-main-bis);
+}
+
+.watched-movie + .watched-movie {
+    border-top: 1px solid var(--bulma-border-weak);
+}
+
+.watched-movie-poster {
+    position: relative;
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: calc(var(--bulma-radius) * 0.75);
+    background: var(--bulma-scheme-main-ter);
+}
+
+.watched-movie-poster-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.watched-movie-poster-placeholder {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: var(--bulma-text-weak);
+}
+
+.watched-movie-poster-placeholder svg {
+    width: 60%;
+    height: 60%;
+}
+
+.watched-movie-poster[data-error="true"] .watched-movie-poster-placeholder {
+    display: flex;
+}
+
+.watched-movie-poster[data-error="true"] .watched-movie-poster-img {
+    display: none;
+}
+
+.watched-movie-details {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.watched-movie-title {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--bulma-text);
+    font-size: var(--bulma-size-normal);
+    font-weight: var(--bulma-weight-medium);
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.watched-movie-year,
+.watched-movie-date {
+    flex: 0 0 auto;
+    color: var(--bulma-text-weak);
+    font-size: var(--bulma-size-small);
+    font-variant-numeric: tabular-nums;
+}
+
+.watched-movie-unwatch {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: none;
+    border-radius: var(--bulma-radius);
+    background: none;
+    color: var(--bulma-text-weak);
+    cursor: pointer;
+    opacity: 0.45;
+    transition: opacity 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.watched-movie:hover .watched-movie-unwatch,
+.watched-movie-unwatch:focus-visible {
+    opacity: 1;
+}
+
+.watched-movie-unwatch:hover {
+    background: var(--bulma-scheme-main-ter);
+    color: var(--bulma-text);
+}
+
+.watched-movie-unwatch svg {
+    display: block;
+    width: 1em;
+    height: 1em;
+}
+
+@media (max-width: 480px) {
+    .watched-movie {
+        min-height: 4rem;
+        padding-block: 0.65rem;
+    }
+
+    .watched-movie-poster {
+        flex-basis: 2.75rem;
+        width: 2.75rem;
+    }
+
+    .watched-movie-year {
+        display: none;
+    }
+}
+
+.search-icon {
+    width: 1.5em;
+}
+
+.navbar-search-item {
+    min-width: 0;
+}
+
+.navbar-search {
+    width: 100%;
+    max-width: 24rem;
+}
+
+@media screen and (min-width: 1024px) {
+    .navbar-search {
+        width: 20rem;
+    }
+}
+
+/* ROULETTE */
 
 .roulette-weight-container {
     display: flex;
@@ -487,111 +677,6 @@ td, th {
     fill: black;
 }
 
-/* SEARCH BAR*/
-
-.search-bar {
-    padding-top: 1em;
-    display: flex;
-    justify-content: center;
-}
-
-.search-bar form {
-    display: flex;
-    align-items: center;
-    background-color: var();
-    border: 1px solid var(--border-color);
-    border-radius: 50px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
-    padding: 0 1rem;
-    width: 100%;
-    max-width: 500px;
-    transition: border 0.2s ease, box-shadow 0.2s ease;
-}
-
-.search-bar form:focus-within {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-    border: 1px solid var(--border-color-primary);
-}
-
-
-.search-bar button {
-    background: none;
-    border: none;
-    padding: 0;
-    margin-right: 0.5rem;
-    cursor: pointer;
-    color: var(--text-color);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.3s ease;
-}
-
-.search-button svg {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
-}
-
-.search-button:hover {
-    color: var(--text-color);
-}
-
-.search-bar input[type="text"] {
-    flex: 1;
-    border: none;
-    outline: none;
-    font-size: 1rem;
-    padding: 0.5rem;
-    background: transparent;
-    color: var(--text-color);
-}
-
-
-/* NAV BAR */
-.navbar {
-    display: flex;
-    flex: 0 0 auto;
-    flex-direction: column;
-    z-index: 100;
-    top: 0;
-    left: 0;
-    background: var(--secondary-color);
-    border-right: 1px solid var(--border-color);
-    color: var(--text-color);
-    padding: 1em;
-    margin: 0;
-    overflow: hidden; /* Prevent scrolling inside nav */
-}
-
-.nav-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    width: 100%;
-}
-
-.nav-list li {
-    margin: 0;
-    width: 100%;
-}
-
-.nav-list a {
-    display: block;
-    color: var(--text-color);
-    text-decoration: none;
-    padding: 0.5rem 1.25rem;
-    transition: background 0.2s;
-    width: 100%;
-}
-
-.nav-list a:hover {
-    text-decoration: underline;
-}
-
-.menu-toggle, .menu-button {
-    display: none;
-}
 
 .floating-action-button {
     position: fixed;
@@ -645,13 +730,6 @@ td, th {
     background-size: contain;
 }
 
-/* For Phones*/
-.menu-button {
-    display: none;
-    top: 0.5rem;
-    left: 0.5rem;
-}
-
 .menu-overlay {
     position: fixed;
     background: rgba(0,0,0,0.5);
@@ -663,49 +741,20 @@ td, th {
 }
 
 /* Menu Bar Collapse */
-@media (max-width: 900px) {
-    .navbar {
-        position: fixed;
-        height: 100vh;
-        background: var(--secondary-color);
-        display: block;
-        pointer-events: none;
-        transform: translateX(-100%);
-        transition: transform 0.3s cubic-bezier(.4,0,.2,1);
-        opacity: 0.98;
-        z-index: 100;
-    }
+@media screen and (max-width: 1023px) {
+    .navbar:has(#menu-toggle:checked) {
+        .navbar-menu {
+            display: block;
+        }
 
-    #menu-toggle:checked ~ .navbar {
-        transform: translateX(0);
-        pointer-events: auto;
-        box-shadow: 2px 0 16px rgba(0,0,0,0.18);
-    }
-
-    #menu-toggle:checked ~ .menu-overlay {
-        visibility: visible;
-    }
-
-    #menu-toggle:checked ~ .menu-button {
-        visibility: hidden;
-    }
-
-    .menu-button {
-        display: block;
-    }
-    main {
-        margin-left: 0;
-        margin-top: 0;
-        padding: 0.5rem 0.5rem;
-        max-width: 100%;
+        ~ .menu-overlay {
+            visibility: visible;
+        }
     }
 }
 
 /* Vertical Movie List */
-@media (max-width: 600px) {
-    .content {
-        max-width: 100%;
-    }
+@media (max-width: 900px) {
     .roulette-weight-container {
         display: flex;
         flex-direction: row;
@@ -759,22 +808,10 @@ td, th {
         align-self: center;
         margin-bottom: 0.5em;
     }
-    h1 {
-        font-size: 1.2rem;
-    }
     .movie-title {
         font-size: 1rem;
     }
     .movie-short-description {
         font-size: 0.85rem;
-    }
-    .search-bar {
-        padding-top: 0;
-        justify-content: flex-end;
-    }
-    .search-bar form {
-        max-width: 80%;
-        align-self: flex-end;
-        padding: 0 0.5rem;
     }
 }

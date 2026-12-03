@@ -60,7 +60,7 @@ fun JsCall.dispatch() {
             }
 
             is JsCall.SetupSearchInfiniteScroll -> ensureLoaded {
-                SearchInfiniteScroll(title).setup()
+                SearchInfiniteScroll(title, shareId).setup()
             }
         }
     } catch (e: Exception) {
