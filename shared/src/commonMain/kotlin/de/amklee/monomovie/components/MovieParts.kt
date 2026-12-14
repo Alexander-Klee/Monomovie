@@ -81,13 +81,13 @@ private fun FlowContent.SimpleLinkNewTab(target: String?, classes: String = "no-
 @OptIn(ExperimentalKotlinxHtmlApi::class)
 @HtmlTagMarker
 fun FlowContent.MoviePoster(movie: MovieItemUI, containerClasses: String, imageClasses: String, placeholderClasses: String) {
-    span(classes = containerClasses) {
+    span(classes = "$containerClasses movie-thumb") {
         if (movie.posterUrl.isNullOrBlank()) dataset["error"] = true.toString()
-        div(classes = placeholderClasses) {
+        div(classes = "$placeholderClasses movie-thumb-placeholder") {
             ImagePlaceholderSvg()
         }
         if (movie.posterUrl.isNullOrBlank()) return@span
-        img(classes = "$imageClasses img-fallback-placeholder", src = movie.posterUrl, alt = "") {
+        img(classes = "$imageClasses movie-thumb-img img-fallback-placeholder", src = movie.posterUrl, alt = "") {
         }
     }
 }

@@ -66,7 +66,7 @@ fun UL.SelectableMovieGridItem(movie: MovieItemUI) {
             div(classes = "movie-card-content") {
                 p(classes = "movie-card-title") { +movie.title }
                 YearDurationInfo(movie)
-                div(classes = "movie-card-ratings") {
+                div(classes = "movie-ratings") {
                     Ratings(movie)
                 }
             }

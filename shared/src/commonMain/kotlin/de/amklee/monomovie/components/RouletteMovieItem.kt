@@ -51,14 +51,14 @@ fun UL.RouletteMovieListItem(movie: MovieItemUI, count: Int = 1) {
                 }
             }
 
-            div(classes = "roulette-vote-meta") {
+            div(classes = "movie-meta") {
                 YearDurationInfo(movie)
-                div(classes = "roulette-vote-ratings") {
+                div(classes = "movie-ratings") {
                     Ratings(movie)
                 }
             }
 
-            p(classes = "roulette-vote-description") {
+            p(classes = "movie-short-description roulette-vote-description") {
                 onClick = "dataset.expanded = true"
                 +(movie.shortDescription ?: "No description available.")
             }
