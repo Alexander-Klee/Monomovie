@@ -86,7 +86,7 @@ fun FlowContent.SelectableMovieList(movies: List<Movie>) = MovieList(
     classes = "movie-list movie-grid grid is-auto-fill",
 ) {
     for (movie in movies) {
-        SelectableMovieListItem(MovieItemUI(movie))
+        SelectableMovieGridItem(MovieItemUI(movie))
     }
 }
 
@@ -98,6 +98,7 @@ fun FlowContent.RouletteMovieList(movies: Collection<RouletteCachedMovie>, share
     } else {
         JsCall.SetupRouletteVoting(shareId)
     },
+    classes = "movie-list roulette-vote-list",
 ) {
     for (movie in movies) {
         RouletteMovieListItem(MovieItemUI(movie.movie), movie.votes)

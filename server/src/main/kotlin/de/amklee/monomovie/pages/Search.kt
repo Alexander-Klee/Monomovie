@@ -1,6 +1,8 @@
 package de.amklee.monomovie.pages
 
 import de.amklee.monomovie.Route
+import de.amklee.monomovie.components.ActionDock
+import de.amklee.monomovie.components.ActionDockSpacer
 import de.amklee.monomovie.components.RouletteSelectionButton
 import de.amklee.monomovie.components.SearchMovieList
 import de.amklee.monomovie.components.invoke
@@ -29,10 +31,11 @@ fun FlowContent.SearchPage(title: String, shareId: Uuid? = null) {
         SearchMovieList(title)
     } else {
         postForm(action = href(Route.Roulette.Voting(shareId = shareId)), classes = "roulette-form") {
-            div(classes = "sticky-action-row") {
-                RouletteSelectionButton(label = "Add to Roulette", minSelection = 1)
+            ActionDock(selection = true) {
+                RouletteSelectionButton(label = "Add to Roulette", minSelection = 1, classes = "button is-primary")
             }
             SearchMovieList(title, shareId)
+            ActionDockSpacer()
         }
     }
 }

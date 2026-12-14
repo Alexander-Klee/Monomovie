@@ -86,16 +86,32 @@ infix fun Movie.withVotes(votes: Int) = RouletteCachedMovie(this, votes)
 @HtmlTagMarker
 context(jellyfinItems: JellyfinItems, resourcesFormat: ResourcesFormat)
 fun FlowContent.RoulettePage(movies: Collection<RouletteCachedMovie>, shareId: Uuid?) {
-    if (shareId != null) {
-        img(
-            classes = "qr-code",
-            src = href(Route.QrSvg(data = hrefFull(Route.Roulette.Shared.Selection(shareId = shareId)))),
-            alt = "QR Code",
-        )
+    div(classes = "roulette-heading") {
+        h1(classes = "title is-3") { +"Roulette" }
+
+        if (shareId != null) {
+            val qrCode = href(Route.QrSvg(data = hrefFull(Route.Roulette.Shared.Selection(shareId = shareId))))
+            a(href = qrCode, target = "_blank", classes = "roulette-share") {
+                rel = "noopener noreferrer"
+                title = "Open QR code in a new tab"
+                img(
+                    classes = "qr-code",
+                    src = qrCode,
+                    alt = "QR code to join this shared roulette",
+                )
+            }
+        }
     }
+
     postForm(href(Route.Roulette.Submit(shareId = shareId))) {
-        div(classes = "sticky-action-row") {
-            submitInput(classes = "button") {
+        if (movies.isEmpty()) {
+            p(classes = "notification") { +"No movies in this roulette yet. Add some from the selection page." }
+        } else {
+            RouletteMovieList(movies, shareId)
+        }
+
+        ActionDock {
+            submitInput(classes = "button is-primary") {
                 value = "Start Roulette"
             }
             if (shareId == null) {
@@ -113,22 +129,23 @@ fun FlowContent.RoulettePage(movies: Collection<RouletteCachedMovie>, shareId: U
                 }
             }
         }
-        RouletteMovieList(movies, shareId)
+        ActionDockSpacer()
     }
 }
 
 @HtmlTagMarker
 context(jellyfinItems: JellyfinItems, resourcesFormat: ResourcesFormat)
 fun FlowContent.SharedRouletteSelectionPage(movies: List<Movie>, shareId: Uuid) {
-    h1(classes = "title is-3") { +"Shared Roulette:" }
+    h1(classes = "title is-3") { +"Shared Roulette" }
     if (movies.isEmpty()) {
         p(classes = "notification") { +"No bookmarked movies found" }
         return
     }
     postForm(action = href(Route.Roulette.Voting(shareId = shareId)), classes = "roulette-form") {
-        div(classes = "sticky-action-row") {
-            RouletteSelectionButton(label = "Add to Roulette", minSelection = 1)
+        ActionDock(selection = true) {
+            RouletteSelectionButton(label = "Add to Roulette", minSelection = 1, classes = "button is-primary")
         }
         SelectableMovieList(movies)
+        ActionDockSpacer()
     }
 }

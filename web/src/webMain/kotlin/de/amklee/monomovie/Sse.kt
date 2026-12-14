@@ -1,7 +1,7 @@
 package de.amklee.monomovie
 
 import de.amklee.monomovie.components.MovieListItem
-import de.amklee.monomovie.components.SelectableMovieListItem
+import de.amklee.monomovie.components.SelectableMovieGridItem
 import de.amklee.monomovie.components.WatchedMovieListItem
 import de.amklee.monomovie.dto.SseEvent
 import de.amklee.monomovie.util.MmvHttpClient
@@ -58,7 +58,7 @@ class Sse(private val mode: SseEvent.Mode) {
         bookmarkList.prepend {
             ful {
                 when (mode) {
-                    SseEvent.Mode.OVERVIEW -> SelectableMovieListItem(event.movie)
+                    SseEvent.Mode.OVERVIEW -> SelectableMovieGridItem(event.movie)
                     SseEvent.Mode.WATCHED -> WatchedMovieListItem(event.movie)
                     else -> MovieListItem(event.movie)
                 }

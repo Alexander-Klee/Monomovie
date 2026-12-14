@@ -27,11 +27,11 @@ inline fun FlowContent.CustomToggleButton(
         classes = "$classes checked-scope",
     ) {
         onClick = """
+            event.preventDefault();
+            event.stopPropagation();
             if (dataset.checked == 'true') {
-                dataset.checked = 'false';
                 ${checkAction.toJsString()}
             } else {
-                dataset.checked = 'true';
                 ${uncheckAction.toJsString()}
             }
         """.trimIndent()
