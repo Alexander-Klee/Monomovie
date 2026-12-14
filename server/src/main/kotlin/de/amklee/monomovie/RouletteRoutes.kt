@@ -61,7 +61,7 @@ fun KtorRoute.rouletteRoutes() {
 
         call.respondHtml {
             context(JellyfinClient.getItems()) {
-                HtmlTemplate("Roulette") {
+                HtmlTemplate("Roulette", shareId = shareId) {
                     RoulettePage(votedMovies, shareId = shareId)
                 }
             }
@@ -84,7 +84,7 @@ fun KtorRoute.rouletteRoutes() {
 
         call.respondHtml {
             context(JellyfinClient.getItems()) {
-                HtmlTemplate("Roulette") {
+                HtmlTemplate("Roulette", shareId = shareId) {
                     RoulettePage(selectedMovies, shareId = shareId)
                 }
             }
@@ -96,7 +96,7 @@ fun KtorRoute.rouletteRoutes() {
 
         call.respondHtml {
             context(JellyfinClient.getItems()) {
-                HtmlTemplate("Shared Roulette") {
+                HtmlTemplate("Shared Roulette", shareId = r.shareId) {
                     // TODO pre-select or hide movies that are already in the session
                     SharedRouletteSelectionPage(
                         CachedMovies.getBookmarkedMovies(displayHidden = r.hidden, displayWatched = r.watched),

@@ -9,8 +9,12 @@ import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import org.w3c.dom.DocumentReadyState
+import org.w3c.dom.HTMLElement
+import org.w3c.dom.HTMLImageElement
 import org.w3c.dom.HTMLInputElement
+import org.w3c.dom.HTMLSpanElement
 import org.w3c.dom.LOADING
+import org.w3c.dom.NodeList
 import org.w3c.dom.get
 
 @OptIn(DelicateCoroutinesApi::class)
@@ -40,19 +44,7 @@ fun JsCall.dispatch() {
             }
 
             is JsCall.UpdateMovieSelectionCount -> {
-                val selected = document.querySelectorAll(".movie-checkbox:checked").length
-
-                document.querySelectorAll(".require-min-selection").forEach {
-                    if (it !is HTMLInputElement) return@forEach
-                    console.log(it.dataset)
-                    val minSelection = it.dataset["minSelection"]?.toIntOrNull()
-                    if (minSelection == null) {
-                        console.error("Invalid min-selection value")
-                        return@forEach
-                    }
-                    val disabled = selected < minSelection
-                    it.disabled = disabled
-                }
+                BookmarkSelection.update()
             }
 
             is JsCall.SetupRouletteVoting -> ensureLoaded {
@@ -60,7 +52,7 @@ fun JsCall.dispatch() {
             }
 
             is JsCall.SetupSearchInfiniteScroll -> ensureLoaded {
-                SearchInfiniteScroll(title).setup()
+                SearchInfiniteScroll(title, shareId).setup()
             }
         }
     } catch (e: Exception) {
@@ -69,7 +61,6 @@ fun JsCall.dispatch() {
         throw e
     }
 }
-
 
 private fun ensureLoaded(callback: () -> Unit) {
     if (document.readyState == DocumentReadyState.LOADING) {

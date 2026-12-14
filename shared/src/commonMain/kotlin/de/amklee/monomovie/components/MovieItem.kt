@@ -1,150 +1,26 @@
 package de.amklee.monomovie.components
 
-import de.amklee.monomovie.dto.*
-import de.amklee.monomovie.util.*
-import kotlin.time.Duration
+import de.amklee.monomovie.dto.JsCall
+import de.amklee.monomovie.dto.MovieItemUI
 import kotlinx.html.*
-import kotlinx.html.a
-import kotlinx.html.img
 import kotlinx.html.impl.dataset
-import kotlinx.html.li
-import kotlinx.html.title
-
-@HtmlTagMarker
-fun UL.OfferItem(offer: OfferItemUI) {
-    val offerName = offer.name ?: "Unknown Title"
-    li(classes = "offer-item") {
-        a(href = offer.webUrl ?: "", classes = "offer-link") {
-            title = offerName
-
-            img(
-                src = offer.iconUrl ?: "",
-                alt = offerName,
-                classes = "offer-icon",
-            )
-        }
-    }
-}
-
-@HtmlTagMarker
-fun FlowContent.OfferList(offers: List<OfferItemUI>, extraElements: FlowContent.() -> Unit = {}) {
-    ul(classes = "offer-list") {
-        for (offer in offers) OfferItem(offer)
-
-        extraElements()
-    }
-}
-
-@HtmlTagMarker
-private fun FlowContent.MoreOffersButton(movie: MovieItemUI) {
-    val movieId = movie.id ?: return
-    val offersLink = "/offers/$movieId"
-
-    SimpleLink(offersLink, classes = "more-offers-link") {
-        +"More Offers"
-    }
-}
-
-@HtmlTagMarker
-private fun FlowContent.SimpleLink(target: String?, classes: String = "no-link-style", content: FlowContent.() -> Unit) {
-    if (target.isNullOrBlank()) return
-    a(href = target, classes = classes) { content() }
-}
-
-@HtmlTagMarker
-private fun FlowContent.SimpleLinkNewTab(target: String?, classes: String = "no-link-style", content: FlowContent.() -> Unit) {
-    if (target.isNullOrBlank()) return
-    a(href = target, target = "_blank", classes = classes) {
-        rel = "noopener noreferrer"
-        content()
-    }
-}
-
-@HtmlTagMarker
-private fun FlowContent.Ratings(movie: MovieItemUI) {
-    fun formatScore(score: Float): String = score.toString(precision = 1)
-
-    movie.scoring?.tomatoMeter?.let { score ->
-        div(classes = "movie-rating") {
-            RottenTomatoesSvg()
-            p { +"$score%" }
-        }
-    }
-
-    val imdbLink = movie.imdbLink
-    movie.scoring?.imdbScore?.let { score ->
-        SimpleLinkNewTab(imdbLink) {
-            div(classes = "movie-rating") {
-                ImdbSvg()
-                p { +formatScore(score) }
-            }
-        }
-    }
-
-    val tmdbLink = movie.tmdbLink
-    movie.scoring?.tmdbScore?.let { score ->
-        SimpleLinkNewTab(tmdbLink) {
-            div(classes = "movie-rating") {
-                TmdbSvg()
-                p { +formatScore(score) }
-            }
-        }
-    }
-}
-
-fun formatTime(duration: Duration): String {
-    val minutes = duration.inWholeMinutes
-    val m = minutes % 60
-    val h = minutes / 60
-
-    return if (h > 0) {
-        "${h}h ${m}m"
-    } else {
-        "${m}m"
-    }
-}
-
-@HtmlTagMarker
-fun FlowContent.YearDurationInfo(movie: MovieItemUI) {
-    val releaseYear = movie.originalReleaseYear
-    val runtime = movie.runtime
-
-    if (releaseYear != null && runtime != null) {
-        p(classes = "movie-info-line") {
-            +releaseYear.toString()
-            +" • "
-            +formatTime(runtime)
-        }
-    } else if (releaseYear != null) {
-        p(classes = "movie-info-line") {
-            +releaseYear.toString()
-        }
-    } else if (runtime != null) {
-        p(classes = "movie-info-line") {
-            +runtime.toString()
-        }
-    }
-}
 
 @OptIn(ExperimentalKotlinxHtmlApi::class)
 @HtmlTagMarker
 fun FlowContent.MovieItem(movie: MovieItemUI, showOffers: Boolean = true, extraElements: FlowContent.() -> Unit = {}) {
-    div(classes = "movie-item bookmark-container") {
+    div(classes = "movie-item bookmark-container card") {
         id = "movie-item-${movie.id}"
         BookmarkSquareIconSvg("bookmark-icon") {
             id = "bookmark-${movie.id}"
             dataset["checked"] = movie.isBookmarked.toString()
         }
 
-        span(classes = "movie-poster") {
-            if (movie.posterUrl.isNullOrBlank()) dataset["error"] = true.toString()
-            div(classes = "movie-poster-placeholder") {
-                ImagePlaceholderSvg()
-            }
-            if (movie.posterUrl.isNullOrBlank()) return@span
-            img(classes = "movie-poster-img img-fallback-placeholder", src = movie.posterUrl, alt = "") {
-            }
-        }
+        MoviePoster(
+            movie = movie,
+            containerClasses = "movie-poster",
+            imageClasses = "movie-poster-img",
+            placeholderClasses = "movie-poster-placeholder",
+        )
         div(classes = "movie-action-container hidden-movie-action-bar-element") {
             div(classes = "movie-action-bar hidden-movie-action-bar-element") {
                 CustomToggleButton(
@@ -206,18 +82,62 @@ fun UL.MovieListItem(movie: MovieItemUI) {
     }
 }
 
-@OptIn(ExperimentalKotlinxHtmlApi::class)
+@HtmlTagMarker
+fun UL.WatchedMovieListItem(movie: MovieItemUI, dateLabel: String? = null) {
+    li(classes = "watched-movie") {
+        MoviePoster(
+            movie = movie,
+            containerClasses = "watched-movie-poster",
+            imageClasses = "watched-movie-poster-img",
+            placeholderClasses = "watched-movie-poster-placeholder",
+        )
+
+        div(classes = "watched-movie-details") {
+            span(classes = "watched-movie-title") { +movie.title }
+            movie.originalReleaseYear?.let { span(classes = "watched-movie-year") { +it.toString() } }
+        }
+
+        if (dateLabel != null) {
+            time(classes = "watched-movie-date") { +dateLabel }
+        }
+
+        val movieId = movie.id ?: return@li
+        CustomToggleButton(
+            classes = "watched-movie-unwatch",
+            initialState = true,
+            checkedBody = { EyeIconSvg() },
+            checkAction = JsCall.SetWatched(movieId, false),
+            uncheckedBody = { EyePlusIconSvg() },
+            uncheckAction = JsCall.SetWatched(movieId, true),
+        ) {
+            id = "watched-$movieId"
+            title = "Toggle watched"
+            attributes["aria-label"] = "Toggle watched status for ${movie.title}"
+        }
+    }
+}
+
 @HtmlTagMarker
 fun UL.MovieListSentinel() {
     li(classes = "movie-list-item") {
         id = "infinite-sentinel"
         div(classes = "movie-item bookmark-container") {
-            span(classes = "movie-poster") {
-                dataset["error"] = true.toString()
-                div(classes = "movie-poster-placeholder") {
-                    ImagePlaceholderSvg()
-                }
-            }
+            MoviePoster(
+                movie = MovieItemUI(
+                    id = null,
+                    isBookmarked = false,
+                    isWatched = false,
+                    title = "Loading",
+                    shortDescription = null,
+                    posterUrl = null,
+                    scoring = null,
+                    imdbLink = null,
+                    tmdbLink = null,
+                ),
+                containerClasses = "movie-poster",
+                imageClasses = "movie-poster-img",
+                placeholderClasses = "movie-poster-placeholder",
+            )
 
             div(classes = "movie-details") {
                 div(classes = "movie-title-bar") {
@@ -233,6 +153,7 @@ fun UL.MovieListSentinel() {
     }
 }
 
+@OptIn(ExperimentalKotlinxHtmlApi::class)
 @HtmlTagMarker
 fun UL.SelectableMovieListItem(movie: MovieItemUI) {
     li(classes = "movie-list-item") {
@@ -242,45 +163,11 @@ fun UL.SelectableMovieListItem(movie: MovieItemUI) {
             checkBoxInput(classes = "movie-checkbox", name = "selected[]") {
                 value = name
                 id = name
+                dataset["poster"] = movie.posterUrl ?: ""
+                dataset["title"] = movie.title
                 onClick = JsCall.UpdateMovieSelectionCount.toJsString()
             }
             MovieItem(movie)
-        }
-    }
-}
-
-@OptIn(ExperimentalKotlinxHtmlApi::class)
-@HtmlTagMarker
-fun UL.RouletteMovieListItem(movie: MovieItemUI, count: Int = 1) {
-    li(classes = "movie-list-item") {
-        id = "roulette-${movie.id}"
-        label {
-            htmlFor = movie.id ?: ""
-            MovieItem(movie) {
-                div("roulette-weight-container") {
-                    button(
-                        type = ButtonType.button,
-                        classes = "roulette-weight-button roulette-weight-decrease",
-                    ) {
-                        dataset["movie"] = movie.id ?: ""
-                        onClick = "const el = document.getElementById(dataset.movie); el.stepDown(); el.dispatchEvent(new Event('change'));"
-                        +"−"
-                    }
-                    numberInput(name = movie.id, classes = "roulette-weight-input") {
-                        id = movie.id ?: ""
-                        min = "0"
-                        value = count.toString()
-                    }
-                    button(
-                        type = ButtonType.button,
-                        classes = "roulette-weight-button roulette-weight-increase",
-                    ) {
-                        dataset["movie"] = movie.id ?: ""
-                        onClick = "const el = document.getElementById(dataset.movie); el.stepUp(); el.dispatchEvent(new Event('change'));"
-                        +"+"
-                    }
-                }
-            }
         }
     }
 }

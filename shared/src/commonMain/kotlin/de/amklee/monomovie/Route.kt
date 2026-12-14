@@ -6,13 +6,13 @@ import kotlin.uuid.Uuid
 @Resource("/")
 class Route {
     @Resource("/")
-    class Home(val parent: Route, val hidden: Boolean = false, val watched: Boolean = false)
+    class Home(val parent: Route = Route(), val hidden: Boolean = false, val watched: Boolean = false)
 
     @Resource("/sse-stream")
     data class SseStream(val parent: Route = Route())
 
     @Resource("/search")
-    class Search(val parent: Route = Route(), val title: String = "") {
+    class Search(val parent: Route = Route(), val title: String = "", val shareId: Uuid? = null) {
         @Resource("results")
         class Results(val parent: Search, val cursor: String = "")
     }
