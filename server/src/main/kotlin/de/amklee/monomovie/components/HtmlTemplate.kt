@@ -11,7 +11,7 @@ import kotlinx.html.*
 
 @HtmlElement
 context(resourcesFormat: ResourcesFormat)
-inline fun HTML.HtmlTemplate(title: String, searchTitle: String = "", shareId: Uuid? = null, body: FlowContent.() -> Unit) {
+inline fun HTML.HtmlTemplate(title: String, route: Route, body: FlowContent.() -> Unit) {
     val title: String = if (title.endsWith("Monomovie")) title else "$title - Monomovie"
     head {
         meta(charset = "utf-8")
@@ -43,7 +43,7 @@ inline fun HTML.HtmlTemplate(title: String, searchTitle: String = "", shareId: U
     }
     body {
         JsCall(JsCall.InjectTopButton)
-        NavBar(searchTitle = searchTitle, shareId = shareId)
+        NavBar(route = route)
 
         main(classes = "section") {
             id = "main"
@@ -57,55 +57,25 @@ inline fun HTML.HtmlTemplate(title: String, searchTitle: String = "", shareId: U
 
 @HtmlElement
 context(resourcesFormat: ResourcesFormat)
-fun FlowContent.NavBar(searchTitle: String = "", shareId: Uuid? = null) {
-    nav(classes = "navbar") {
-        role = "navigation"
+fun FlowContent.NavBar(route: Route) = NavBar(selected = route, brand = { classes ->
+    a(classes = classes, href = href(Route.Home())) {
+        unsafe { +R.static.MonomovieLogoSvg }
+    }
+}) {
+    Start {
+        Link(Route.Home(), "Home")
+        Link(Route.Watched, "Watched")
 
-        div(classes = "navbar-brand") {
-            a(classes = "navbar-item", href = href(Route.Home())) {
-                unsafe { +R.static.MonomovieLogoSvg }
-            }
-            label(classes = "navbar-burger") {
-                role = "button"
-                htmlFor = "menu-toggle"
-                span { attributes["aria-hidden"] = "true" }
-                span { attributes["aria-hidden"] = "true" }
-                span { attributes["aria-hidden"] = "true" }
-                span { attributes["aria-hidden"] = "true" }
-            }
-
-            checkBoxInput {
-                id = "menu-toggle"
-                attributes["aria-label"] = "Open menu"
-                style = "display:none"
-            }
-        }
-
-        div(classes = "navbar-menu") {
-            div(classes = "navbar-start") {
-                a(classes = "navbar-item", href = "/") { +"Home" }
-                a(classes = "navbar-item", href = "/watched") { +"Watched" }
-
-                div(classes = "navbar-item has-dropdown is-hoverable") {
-                    a(classes = "navbar-link") { +"More" }
-
-                    div(classes = "navbar-dropdown") {
-                        a(classes = "navbar-item external", href = "https://jellyfin.amklee.de") { +"Jellyfin" }
-                        a(classes = "navbar-item external", href = "https://recipes.amklee.de") { +"Recipes" }
-                    }
-                }
-            }
-
-            div(classes = "navbar-end") {
-                div(classes = "navbar-item navbar-search-item") {
-                    SearchBar(searchTitle, shareId)
-                }
-            }
+        Dropdown("More") {
+            Link("https://jellyfin.amklee.de", "Jellyfin")
+            Link("https://recipes.amklee.de", "Recipes")
         }
     }
 
-    label(classes = "menu-overlay") {
-        htmlFor = "menu-toggle"
+    End {
+        CustomItem("navbar-search-item") {
+            SearchBar(if (route is Route.Search) route.title else "", route.shareId)
+        }
     }
 }
 
