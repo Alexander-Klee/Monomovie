@@ -128,7 +128,7 @@ fun KtorRoute.miscRoutes() {
         call.respondRedirect(permanent = true) {
             // query parameters get included implicitly with this,
             // but not with respondRedirect("/", true)
-            path(href(Route.Home))
+            path(href(Route.Home()))
         }
     }
     sse<Route.SseStream> { r ->

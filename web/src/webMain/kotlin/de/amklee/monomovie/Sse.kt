@@ -22,7 +22,7 @@ class Sse(private val mode: SseEvent.Mode) {
 
     fun setup() {
         val bookmarkList = document.getElementById("movie-list") as HTMLElement?
-        client.subscribeSse(Route.SseStream()) { event: SseEvent ->
+        client.subscribeSse(Route.SseStream) { event: SseEvent ->
             handle(bookmarkList, event)
         }
     }
