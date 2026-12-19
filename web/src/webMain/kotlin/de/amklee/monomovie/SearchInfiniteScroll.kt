@@ -145,9 +145,13 @@ class SearchInfiniteScroll(private val title: String) {
 
     private sealed interface State {
         val lastCursor: String? get() = null
+
         object Initial : State
+
         class Idle(override val lastCursor: String?) : State
+
         class Loading(override val lastCursor: String?) : State
+
         object Finished : State
     }
 }

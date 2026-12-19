@@ -70,7 +70,6 @@ fun JsCall.dispatch() {
     }
 }
 
-
 private fun ensureLoaded(callback: () -> Unit) {
     if (document.readyState == DocumentReadyState.LOADING) {
         document.addEventListener("DOMContentLoaded") {

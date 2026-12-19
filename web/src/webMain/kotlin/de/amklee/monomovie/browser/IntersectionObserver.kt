@@ -28,6 +28,8 @@ external class IntersectionObserver(
     options: IntersectionObserverInit = definedExternally,
 ) {
     fun observe(target: Element)
+
     fun unobserve(target: Element)
+
     fun disconnect()
 }

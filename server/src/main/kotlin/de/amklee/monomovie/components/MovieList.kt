@@ -1,13 +1,8 @@
 package de.amklee.monomovie.components
 
 import de.amklee.monomovie.Environment
-import de.amklee.monomovie.R
 import de.amklee.monomovie.db.Watched
-import de.amklee.monomovie.dto.JellyfinItems
-import de.amklee.monomovie.dto.JsCall
-import de.amklee.monomovie.dto.Movie
-import de.amklee.monomovie.dto.MovieItemUI
-import de.amklee.monomovie.dto.SseEvent
+import de.amklee.monomovie.dto.*
 import de.amklee.monomovie.pages.RouletteCachedMovie
 import java.time.format.DateTimeFormatter
 import kotlin.uuid.Uuid

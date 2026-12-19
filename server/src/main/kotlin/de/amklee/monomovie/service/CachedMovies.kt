@@ -153,6 +153,7 @@ object CachedMovies {
     }
 
     suspend inline fun getWatchedMovies() = WatchedService.getWatched()
+
     suspend inline fun getBookmarkedMovies(displayHidden: Boolean, displayWatched: Boolean) = BookmarksService.getBookmarks()
         .filter { displayHidden || it.isBookmarked }
         .mapNotNull { get(it.id) }
