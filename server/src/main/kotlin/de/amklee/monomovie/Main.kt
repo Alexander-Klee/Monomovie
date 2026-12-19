@@ -46,7 +46,7 @@ import kotlinx.html.p
 suspend fun bookmarkAndWatchedSse() = merge(
     BookmarksService.eventFlow.map { SseEvent.Kind.BOOKMARK to it },
     WatchedService.eventFlow.map { SseEvent.Kind.WATCHED to it },
-).mapNotNull { (kind, event) -> convertBookmarkSse(event, kind) }
+).mapNotNull { [kind, event] -> convertBookmarkSse(event, kind) }
 
 context(resourcesFormat: ResourcesFormat)
 fun KtorRoute.miscRoutes() {

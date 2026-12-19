@@ -78,17 +78,17 @@ fun FlowContent.OfferPage(movie: Movie, offers: Map<String, List<Offer>>, mainCo
         val sortedOffers =
             offers
                 .toList()
-                .sortedByDescending { (_, offers) ->
+                .sortedByDescending { [_, offers] ->
                     offers
                         .filter {
                             it.monetizationType.equals("Flatrate", ignoreCase = true)
                         }.size
-                }.sortedBy { (country, _) ->
+                }.sortedBy { [country, _] ->
                     if (country == mainCountry) 0 else 1
                 }
 
         // countries with offers
-        for ((country, offers) in sortedOffers.filter { it.second.isNotEmpty() }) {
+        for ([country, offers] in sortedOffers.filter { it.second.isNotEmpty() }) {
             h1 {
                 +country
                 +" - "

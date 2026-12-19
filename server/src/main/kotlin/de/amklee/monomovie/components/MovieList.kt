@@ -52,7 +52,7 @@ fun FlowContent.WatchedMovieList(movies: List<Watched.Item>) = MovieList(
         .groupBy { it.watchedAt.toLocalDateTime(Environment.timezone) }
         .entries
         .sortedByDescending { it.key }
-    for ((date, movies) in items) {
+    for ([date, movies] in items) {
         li(classes = "watched-date") {
             +date.toJavaLocalDateTime().format(dateFormatter)
         }

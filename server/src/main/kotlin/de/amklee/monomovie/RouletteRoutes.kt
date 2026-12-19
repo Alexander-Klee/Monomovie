@@ -154,7 +154,7 @@ fun KtorRoute.rouletteRoutes() {
         // create a new shared vote
         val parameters = call.receiveParameters().toMap()
         val selectedMovies =
-            (parameters - "selected[]").mapNotNull { (id, count) ->
+            (parameters - "selected[]").mapNotNull { [id, count] ->
                 CachedMovies.get(id)?.let { it withVotes count.sumOf { it.toIntOrNull() ?: 0 } }
             } + (
                 parameters["selected[]"]?.mapNotNull {
@@ -165,8 +165,8 @@ fun KtorRoute.rouletteRoutes() {
         val shareId = Uuid.random()
 
         sharedRouletteSessions.preheat(shareId).let { session ->
-            for ((movie, count) in selectedMovies) {
-                session.updateCount(movie, count)
+            for ((movie, votes) in selectedMovies) {
+                session.updateCount(movie, votes)
             }
         }
 
@@ -174,15 +174,15 @@ fun KtorRoute.rouletteRoutes() {
     }
     post<Route.Roulette.Submit> { r ->
         // go to roulette
-        val selectedMovies = call.receiveParameters().toMap().mapNotNull { (id, count) ->
+        val selectedMovies = call.receiveParameters().toMap().mapNotNull { [id, count] ->
             CachedMovies.get(id)?.let { it withVotes count.sumOf { it.toIntOrNull() ?: 0 } }
         }
 
         // maybe retrieve hash
-        val (movies, hash) = r.shareId?.let {
+        val [movies, hash] = r.shareId?.let {
             sharedRouletteSessions.withValueSuspend(it) {
-                for ((movie, count) in selectedMovies) {
-                    it.updateCount(movie, count)
+                for ((movie, votes) in selectedMovies) {
+                    it.updateCount(movie, votes)
                 }
                 it.addAll(listOf()) to it.hash.get()
             }
