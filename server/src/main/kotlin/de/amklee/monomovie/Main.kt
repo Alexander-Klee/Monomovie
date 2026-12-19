@@ -53,7 +53,7 @@ fun KtorRoute.miscRoutes() {
     get<Route.Home> { r ->
         call.respondHtml {
             context(JellyfinClient.getItems()) {
-                HtmlTemplate("Monomovie") {
+                HtmlTemplate("Monomovie", r) {
                     HomePage(
                         CachedMovies.getBookmarkedMovies(
                             displayHidden = r.hidden,
@@ -67,11 +67,14 @@ fun KtorRoute.miscRoutes() {
     get<Route.Search> { r ->
         call.respondHtml {
             val empty = r.title.isBlank()
-            HtmlTemplate(if (empty) "Search" else "$r.title Search") {
+            HtmlTemplate(
+                if (empty) "Search" else "${r.title} Search",
+                route = r,
+            ) {
                 if (empty) {
                     EmptySearchPage()
                 } else {
-                    SearchPage(r.title)
+                    SearchPage(r.title, r.shareId)
                 }
             }
         }
@@ -124,7 +127,7 @@ fun KtorRoute.miscRoutes() {
         call.respondRedirect(permanent = true) {
             // query parameters get included implicitly with this,
             // but not with respondRedirect("/", true)
-            path(href(Route.Home))
+            path(href(Route.Home()))
         }
     }
     sse<Route.SseStream> { r ->
@@ -140,11 +143,11 @@ fun KtorRoute.miscRoutes() {
         val watchedMovies = CachedMovies.getWatchedMovies()
         call.respondHtml {
             context(JellyfinClient.getItems()) {
-                HtmlTemplate("Watched Movies") {
+                HtmlTemplate("Watched Movies", r) {
+                    h1(classes = "is-sr-only") { +"Watched Movies" }
                     if (watchedMovies.isEmpty()) {
-                        p { +"No watched movies found" }
+                        p(classes = "notification") { +"Nothing watched yet." }
                     } else {
-                        h1 { +"Watched Movies:" }
                         WatchedMovieList(watchedMovies)
                     }
                 }
@@ -184,7 +187,7 @@ fun KtorRoute.miscRoutes() {
         val offers = CachedMovies.getAllOffers(movie)
         call.respondHtml {
             context(JellyfinClient.getItems()) {
-                HtmlTemplate("Countries for ${movie.mediaEntry.content?.title ?: "null"}") {
+                HtmlTemplate("Countries for ${movie.mediaEntry.content?.title ?: "null"}", r) {
                     OfferPage(movie, offers, "DE")
                 }
             }

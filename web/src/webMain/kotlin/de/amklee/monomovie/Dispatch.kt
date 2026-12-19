@@ -2,16 +2,14 @@ package de.amklee.monomovie
 
 import de.amklee.monomovie.dto.JsCall
 import de.amklee.monomovie.util.MmvHttpClient
-import io.ktor.client.plugins.resources.request
+import io.ktor.client.plugins.resources.*
 import io.ktor.http.*
 import kotlinx.browser.document
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import org.w3c.dom.DocumentReadyState
-import org.w3c.dom.HTMLInputElement
 import org.w3c.dom.LOADING
-import org.w3c.dom.get
 
 @OptIn(DelicateCoroutinesApi::class)
 fun JsCall.dispatch() {
@@ -40,19 +38,7 @@ fun JsCall.dispatch() {
             }
 
             is JsCall.UpdateMovieSelectionCount -> {
-                val selected = document.querySelectorAll(".movie-checkbox:checked").length
-
-                document.querySelectorAll(".require-min-selection").forEach {
-                    if (it !is HTMLInputElement) return@forEach
-                    console.log(it.dataset)
-                    val minSelection = it.dataset["minSelection"]?.toIntOrNull()
-                    if (minSelection == null) {
-                        console.error("Invalid min-selection value")
-                        return@forEach
-                    }
-                    val disabled = selected < minSelection
-                    it.disabled = disabled
-                }
+                BookmarkSelection.update()
             }
 
             is JsCall.SetupRouletteVoting -> ensureLoaded {
@@ -60,7 +46,7 @@ fun JsCall.dispatch() {
             }
 
             is JsCall.SetupSearchInfiniteScroll -> ensureLoaded {
-                SearchInfiniteScroll(title).setup()
+                SearchInfiniteScroll(title, shareId).setup()
             }
         }
     } catch (e: Exception) {

@@ -1,6 +1,8 @@
 package de.amklee.monomovie.pages
 
 import de.amklee.monomovie.Route
+import de.amklee.monomovie.components.ActionDock
+import de.amklee.monomovie.components.ActionDockSpacer
 import de.amklee.monomovie.components.RouletteSelectionButton
 import de.amklee.monomovie.components.SelectableMovieList
 import de.amklee.monomovie.dto.JellyfinItems
@@ -13,20 +15,20 @@ import kotlinx.html.*
 @HtmlElement
 context(jellyfinItems: JellyfinItems, resourcesFormat: ResourcesFormat)
 fun FlowContent.HomePage(movies: List<Movie>) {
-    SearchBar("")
-    h1 { +"Bookmarked Movies:" }
+    h1(classes = "title is-3") { +"Bookmarked Movies" }
     if (movies.isEmpty()) {
-        p { +"No bookmarked movies found" }
+        p(classes = "notification") { +"No bookmarked movies found" }
         return
     }
     postForm(action = href(Route.Roulette.Voting()), classes = "roulette-form") {
-        div(classes = "sticky-action-row") {
-            RouletteSelectionButton()
-            submitInput(classes = "roulette-button") {
+        ActionDock(selection = true) {
+            RouletteSelectionButton(classes = "button is-primary")
+            submitInput(classes = "button") {
                 value = "Shared Roulette"
                 formAction = href(Route.Roulette.Shared())
             }
         }
         SelectableMovieList(movies)
+        ActionDockSpacer()
     }
 }

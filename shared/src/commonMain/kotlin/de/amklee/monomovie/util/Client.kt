@@ -1,5 +1,6 @@
 package de.amklee.monomovie.util
 
+import de.amklee.monomovie.Route
 import io.ktor.client.HttpClient
 import io.ktor.client.HttpClientConfig
 import io.ktor.client.engine.HttpClientEngine
@@ -46,7 +47,7 @@ fun MmvHttpClient(block: HttpClientConfig<EngineConfig>.() -> Unit = {}) = HttpC
 }
 
 context(resourcesFormat: ResourcesFormat)
-inline fun <reified T> href(resource: T) = href(resourcesFormat, resource)
+inline fun <reified T : Route> href(resource: T) = href(resourcesFormat, resource)
 
 context(resourcesFormat: ResourcesFormat)
-inline fun <reified T> href(resource: T, urlBuilder: URLBuilder) = href(resourcesFormat, resource, urlBuilder)
+inline fun <reified T : Route> href(resource: T, urlBuilder: URLBuilder) = href(resourcesFormat, resource, urlBuilder)

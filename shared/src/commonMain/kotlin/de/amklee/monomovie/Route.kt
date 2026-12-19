@@ -1,67 +1,73 @@
 package de.amklee.monomovie
 
-import io.ktor.resources.Resource
+import io.ktor.resources.*
 import kotlin.uuid.Uuid
 
-@Resource("/")
-class Route {
+interface Route {
+    val shareId: Uuid? get() = null
+
     @Resource("/")
-    class Home(val parent: Route, val hidden: Boolean = false, val watched: Boolean = false)
+    data class Home(val hidden: Boolean = false, val watched: Boolean = false) : Route
 
     @Resource("/sse-stream")
-    data class SseStream(val parent: Route = Route())
+    data object SseStream : Route
 
     @Resource("/search")
-    class Search(val parent: Route = Route(), val title: String = "") {
+    data class Search(val title: String = "", override val shareId: Uuid? = null) : Route {
         @Resource("results")
-        class Results(val parent: Search, val cursor: String = "")
+        data class Results(val parent: Search, val cursor: String = "") : Route
     }
 
     @Resource("/bookmarks")
-    class Bookmarks(val parent: Route = Route()) {
+    data object Bookmarks : Route {
         @Resource("{movieId}")
-        class One(val parent: Bookmarks = Bookmarks(), val movieId: String = "")
+        data class One(val parent: Bookmarks = Bookmarks, val movieId: String = "") : Route
     }
 
     @Resource("/watched")
-    class Watched(val parent: Route = Route()) {
+    data object Watched : Route {
         @Resource("{movieId}")
-        class One(val parent: Watched = Watched(), val movieId: String = "")
+        data class One(val parent: Watched = Watched, val movieId: String = "") : Route
     }
 
     @Resource("/offers/{movieId}")
-    class Offers(val parent: Route = Route(), val movieId: String = "")
+    data class Offers(val movieId: String = "") : Route
 
     @Resource("/roulette")
-    class Roulette(val parent: Route = Route()) {
+    data object Roulette : Route {
         @Resource("/roulette")
-        class Voting(val parent: Roulette = Roulette(), val shareId: Uuid? = null)
+        data class Voting(val parent: Roulette = Roulette, override val shareId: Uuid? = null) : Route
 
         @Resource("shared")
-        class Shared(val parent: Roulette = Roulette()) {
+        data class Shared(val parent: Roulette = Roulette) : Route {
             @Resource("{shareId}")
-            class Selection(val parent: Shared = Shared(), val shareId: Uuid, val hidden: Boolean = false, val watched: Boolean = false)
+            data class Selection(
+                val parent: Shared = Shared(),
+                override val shareId: Uuid,
+                val hidden: Boolean = false,
+                val watched: Boolean = false,
+            ) : Route
 
             @Resource("{shareId}/movies/{movieId}")
-            class Movie(val parent: Shared = Shared(), val shareId: Uuid, val movieId: String)
+            data class Movie(val parent: Shared = Shared(), override val shareId: Uuid, val movieId: String) : Route
 
             @Resource("{shareId}/sse")
-            class Sse(val parent: Shared = Shared(), val shareId: Uuid)
+            data class Sse(val parent: Shared = Shared(), override val shareId: Uuid) : Route
         }
 
         @Resource("submit")
-        class Submit(val parent: Shared = Shared(), val shareId: Uuid? = null)
+        data class Submit(val parent: Shared = Shared(), override val shareId: Uuid? = null) : Route
     }
 
     @Resource("/CachedMovies.json")
-    class CachedMovies(val parent: Route = Route())
+    data object CachedMovies : Route
 
     @Resource("/jellyfinItems")
-    class JellyfinItems(val parent: Route = Route())
+    data object JellyfinItems : Route
 
     @Resource("/qr.svg")
-    class QrSvg(val parent: Route = Route(), val data: String = "")
+    data class QrSvg(val data: String = "") : Route
 
     @Resource("/placeholder.svg")
-    class PlaceholderSvg(val parent: Route = Route())
+    data object PlaceholderSvg : Route
 }

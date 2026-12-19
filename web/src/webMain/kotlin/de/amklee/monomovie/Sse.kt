@@ -1,7 +1,8 @@
 package de.amklee.monomovie
 
 import de.amklee.monomovie.components.MovieListItem
-import de.amklee.monomovie.components.SelectableMovieListItem
+import de.amklee.monomovie.components.SelectableMovieGridItem
+import de.amklee.monomovie.components.WatchedMovieListItem
 import de.amklee.monomovie.dto.SseEvent
 import de.amklee.monomovie.util.MmvHttpClient
 import de.amklee.monomovie.util.ful
@@ -21,7 +22,7 @@ class Sse(private val mode: SseEvent.Mode) {
 
     fun setup() {
         val bookmarkList = document.getElementById("movie-list") as HTMLElement?
-        client.subscribeSse(Route.SseStream()) { event: SseEvent ->
+        client.subscribeSse(Route.SseStream) { event: SseEvent ->
             handle(bookmarkList, event)
         }
     }
@@ -56,10 +57,10 @@ class Sse(private val mode: SseEvent.Mode) {
         console.log("Prepending new movie to list: ${event.movie.title} (${event.movie.id})")
         bookmarkList.prepend {
             ful {
-                if (mode == SseEvent.Mode.OVERVIEW) {
-                    SelectableMovieListItem(event.movie)
-                } else {
-                    MovieListItem(event.movie)
+                when (mode) {
+                    SseEvent.Mode.OVERVIEW -> SelectableMovieGridItem(event.movie)
+                    SseEvent.Mode.WATCHED -> WatchedMovieListItem(event.movie)
+                    else -> MovieListItem(event.movie)
                 }
             }
         }

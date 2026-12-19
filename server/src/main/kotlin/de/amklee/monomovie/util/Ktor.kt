@@ -1,6 +1,7 @@
 package de.amklee.monomovie.util
 
 import de.amklee.monomovie.Environment
+import de.amklee.monomovie.Route as MmvRoute
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.URLBuilder
@@ -36,7 +37,7 @@ suspend inline fun ApplicationCall.respondHtml(status: HttpStatusCode = HttpStat
 }
 
 context(resourcesFormat: ResourcesFormat)
-inline fun <reified T> hrefFull(resource: T): String {
+inline fun <reified T : MmvRoute> hrefFull(resource: T): String {
     val urlBuilder = URLBuilder(Environment.hostname)
     href(resource, urlBuilder)
     return urlBuilder.buildString()
