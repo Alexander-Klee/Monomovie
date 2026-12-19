@@ -62,7 +62,7 @@ fun FlowContent.WatchedMovieList(movies: List<Watched.Item>) = MovieList(
         .entries
         .sortedByDescending { it.key }
 
-    for ((month, monthMovies) in items) {
+    for ([month, monthMovies] in items) {
         li(classes = "watched-month") {
             h2(classes = "watched-month-title") {
                 +month.toJava().format(monthFormatter)

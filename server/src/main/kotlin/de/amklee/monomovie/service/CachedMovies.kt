@@ -174,7 +174,7 @@ object CachedMovies {
 
     suspend fun statusJson(): String {
         val now = Clock.System.now()
-        val (bookmarkedCount, watchedCount, cacheDates) = suspendTransaction(monomovieDb) {
+        val [bookmarkedCount, watchedCount, cacheDates] = suspendTransaction(monomovieDb) {
             Triple(
                 Bookmarks.selectAll().where { Bookmarks.isBookmarked eq true }.toList().size,
                 Watched.selectAll().toList().size,

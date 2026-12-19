@@ -45,7 +45,7 @@ private fun getSortedMigrations(): List<Pair<Long, Resource>> {
 suspend fun R2dbcDatabase.runMigrations() {
     suspendTransaction(this) { SchemaUtils.create(Migrations) }
 
-    for ((id_, resource_) in getSortedMigrations()) {
+    for ([id_, resource_] in getSortedMigrations()) {
         val name_ = resource_.path.requireAndTrimStart("db/migration/")
         val content_ = resource_.toString()
         val hash_ = content_.md5()

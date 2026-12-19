@@ -16,7 +16,7 @@ import org.jetbrains.exposed.v1.r2dbc.upsert
 suspend fun performLegacyMigration() {
     // movie rows with their cached media entries
     val cachedIds = mutableSetOf<String>()
-    for ((_, legacyMovie_) in openCachedMoviesDb()) {
+    for ([_, legacyMovie_] in openCachedMoviesDb()) {
         val movieId = legacyMovie_.mediaEntry.id ?: continue
         Movies.upsert {
             it[Movies.id] = movieId
@@ -25,20 +25,20 @@ suspend fun performLegacyMigration() {
         }
         cachedIds.add(movieId)
     }
-    for ((id_, bookmarkedAt_, isBookmarked_, colour_) in openBookmarksDb().bookmarks) {
-        ensureMovieRow(id_, cachedIds)
+    for ((id, bookmarkedAt, isBookmarked, colour) in openBookmarksDb().bookmarks) {
+        ensureMovieRow(id, cachedIds)
         Bookmarks.insert {
-            it[id] = id_
-            it[bookmarkedAt] = Instant.fromEpochSeconds(bookmarkedAt_)
-            it[isBookmarked] = isBookmarked_
-            it[colour] = colour_
+            it[this.id] = id
+            it[this.bookmarkedAt] = Instant.fromEpochSeconds(bookmarkedAt)
+            it[this.isBookmarked] = isBookmarked
+            it[this.colour] = colour
         }
     }
-    for ((id_, watchedAt_) in openWatchedDb().watched) {
-        ensureMovieRow(id_, cachedIds)
+    for ((id, watchedAt) in openWatchedDb().watched) {
+        ensureMovieRow(id, cachedIds)
         Watched.insert {
-            it[id] = id_
-            it[watchedAt] = Instant.fromEpochSeconds(watchedAt_)
+            it[this.id] = id
+            it[this.watchedAt] = Instant.fromEpochSeconds(watchedAt)
         }
     }
 }

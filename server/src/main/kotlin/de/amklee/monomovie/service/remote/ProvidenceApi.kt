@@ -73,12 +73,12 @@ object ProvidenceApi {
                         ?: HashRef.Current(source = null),
                 options =
                     entries
-                        .map { (movie, weight) ->
+                        .map { (movie, votes) ->
                             async {
                                 WheelOption(
                                     id = movie.mediaEntry.id!!,
                                     label = movie.mediaEntry.content?.title ?: "Unknown Title",
-                                    weight = weight,
+                                    weight = votes,
                                     color = TmColour[movie],
                                 )
                             }
