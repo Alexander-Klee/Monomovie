@@ -43,5 +43,5 @@ kotlin {
 }
 
 tasks.withType<KotlinCompile> {
-    compilerOptions.freeCompilerArgs.add("-Xexplicit-context-arguments")
+    compilerOptions.freeCompilerArgs.addAll("-Xexplicit-context-arguments", "-Xexpect-actual-classes")
 }
