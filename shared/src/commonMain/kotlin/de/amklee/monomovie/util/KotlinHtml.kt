@@ -32,3 +32,6 @@ class CustomDomElement(tagName: String, namespace: String? = null, consumer: Tag
 fun FlowContent.custom(tagName: String, namespace: String? = null, block: CustomDomElement.() -> Unit = {}) {
     CustomDomElement(tagName, namespace, consumer).visit(block)
 }
+
+@Target(AnnotationTarget.FUNCTION)
+annotation class HtmlElement

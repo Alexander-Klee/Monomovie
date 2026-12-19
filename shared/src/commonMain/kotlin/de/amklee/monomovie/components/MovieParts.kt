@@ -10,7 +10,7 @@ import kotlinx.html.impl.dataset
 import kotlinx.html.li
 import kotlinx.html.title
 
-@HtmlTagMarker
+@HtmlElement
 fun UL.OfferItem(offer: OfferItemUI) {
     val offerName = offer.name ?: "Unknown Title"
     li(classes = "offer-item") {
@@ -26,7 +26,7 @@ fun UL.OfferItem(offer: OfferItemUI) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.OfferList(offers: List<OfferItemUI>, extraElements: FlowContent.() -> Unit = {}) {
     ul(classes = "offer-list") {
         for (offer in offers) OfferItem(offer)
@@ -35,7 +35,7 @@ fun FlowContent.OfferList(offers: List<OfferItemUI>, extraElements: FlowContent.
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 internal fun FlowContent.MoreOffersButton(movie: MovieItemUI) {
     val movieId = movie.id ?: return
     val offersLink = "/offers/$movieId"
@@ -45,7 +45,7 @@ internal fun FlowContent.MoreOffersButton(movie: MovieItemUI) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.OfferOverview(movie: MovieItemUI, maxOffers: Int = 5) {
     val movieId = movie.id ?: return
     div(classes = "offer-overview") {
@@ -63,13 +63,13 @@ fun FlowContent.OfferOverview(movie: MovieItemUI, maxOffers: Int = 5) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 private fun FlowContent.SimpleLink(target: String?, classes: String = "no-link-style", content: FlowContent.() -> Unit) {
     if (target.isNullOrBlank()) return
     a(href = target, classes = classes) { content() }
 }
 
-@HtmlTagMarker
+@HtmlElement
 private fun FlowContent.SimpleLinkNewTab(target: String?, classes: String = "no-link-style", content: FlowContent.() -> Unit) {
     if (target.isNullOrBlank()) return
     a(href = target, target = "_blank", classes = classes) {
@@ -79,7 +79,7 @@ private fun FlowContent.SimpleLinkNewTab(target: String?, classes: String = "no-
 }
 
 @OptIn(ExperimentalKotlinxHtmlApi::class)
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.MoviePoster(movie: MovieItemUI, containerClasses: String, imageClasses: String, placeholderClasses: String) {
     span(classes = "$containerClasses movie-thumb") {
         if (movie.posterUrl.isNullOrBlank()) dataset["error"] = true.toString()
@@ -92,7 +92,7 @@ fun FlowContent.MoviePoster(movie: MovieItemUI, containerClasses: String, imageC
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.Ratings(movie: MovieItemUI) {
     fun formatScore(score: Float): String = score.toString(precision = 1)
 
@@ -136,7 +136,7 @@ fun formatTime(duration: Duration): String {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.YearDurationInfo(movie: MovieItemUI) {
     val releaseYear = movie.originalReleaseYear
     val runtime = movie.runtime

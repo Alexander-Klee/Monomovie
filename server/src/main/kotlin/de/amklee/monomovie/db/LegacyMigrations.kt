@@ -97,11 +97,13 @@ private fun BookmarksDB1.migrate(): BookmarksDB3 = BookmarksDB2(
         BookmarkItem2(it, Clock.System.now().epochSeconds)
     },
 ).migrate()
+
 private fun BookmarksDB2.migrate(): BookmarksDB3 = BookmarksDB3(
     bookmarks = bookmarks.map {
         BookmarkItem3(it.id, it.bookmarkedAt, true)
     },
 ).migrate()
+
 private fun BookmarksDB3.migrate(): BookmarksDB3 = this
 
 private fun WatchedDB1.migrate(): WatchedDB1 = this

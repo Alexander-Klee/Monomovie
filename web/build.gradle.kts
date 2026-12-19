@@ -1,5 +1,4 @@
 import de.amklee.monomovie.*
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
     `local-properties`

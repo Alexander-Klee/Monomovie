@@ -10,18 +10,19 @@ import de.amklee.monomovie.dto.JellyfinItems
 import de.amklee.monomovie.dto.MoreSearchResultsResponse
 import de.amklee.monomovie.dto.MovieItemUI
 import de.amklee.monomovie.service.CachedMovies
+import de.amklee.monomovie.util.HtmlElement
 import de.amklee.monomovie.util.href
 import io.ktor.resources.serialization.ResourcesFormat
 import kotlin.uuid.Uuid
 import kotlinx.html.*
 
-@HtmlTagMarker
+@HtmlElement
 context(resourcesFormat: ResourcesFormat)
 fun FlowContent.EmptySearchPage() {
     p(classes = "notification") { +"Please enter a title to search for." }
 }
 
-@HtmlTagMarker
+@HtmlElement
 context(resourcesFormat: ResourcesFormat)
 fun FlowContent.SearchPage(title: String, shareId: Uuid? = null) {
     h4(classes = "title is-4") {
@@ -40,7 +41,7 @@ fun FlowContent.SearchPage(title: String, shareId: Uuid? = null) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 context(jellyfinItems: JellyfinItems)
 fun MoreSearchResults(searchResults: CachedMovies.SearchResults): MoreSearchResultsResponse {
     if (searchResults.movies.isEmpty()) return MoreSearchResultsResponse("", mapOf(), false)

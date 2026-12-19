@@ -19,6 +19,7 @@ object BookmarksService {
     val eventFlow = MutableSharedFlow<Event>()
 
     suspend operator fun contains(id: String): Boolean = Bookmarks[id] != null
+
     suspend fun isBookmarked(id: String): Boolean = Bookmarks[id]?.let { it[Bookmarks.isBookmarked] } ?: false
 
     suspend fun addBookmark(id: String) = suspendTransaction(monomovieDb) {

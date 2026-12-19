@@ -13,6 +13,7 @@ import de.amklee.monomovie.components.YearDurationInfo
 import de.amklee.monomovie.components.invoke
 import de.amklee.monomovie.dto.*
 import de.amklee.monomovie.dto.JsCall.SetupSse
+import de.amklee.monomovie.util.HtmlElement
 import java.util.*
 import kotlinx.html.*
 
@@ -53,7 +54,7 @@ private fun getCountryName(countryCode: String): String = try {
     countryCode
 }
 
-@HtmlTagMarker
+@HtmlElement
 private fun FlowContent.OfferHeader(movie: MovieItemUI) {
     val movieId = movie.id ?: return
     article(classes = "offer-movie-header card") {
@@ -113,7 +114,7 @@ private fun FlowContent.OfferHeader(movie: MovieItemUI) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 context(jellyfinItems: JellyfinItems)
 private fun FlowContent.JellyfinTable(movie: Movie) {
     val jellyfinLink = jellyfinItems[movie] ?: return
@@ -134,7 +135,7 @@ private fun FlowContent.JellyfinTable(movie: Movie) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 context(jellyfinItems: JellyfinItems)
 fun FlowContent.OfferPage(movie: Movie, offers: Map<String, List<Offer>>, mainCountry: String = "DE") {
     div {

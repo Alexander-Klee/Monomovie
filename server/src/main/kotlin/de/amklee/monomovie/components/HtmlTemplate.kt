@@ -3,12 +3,13 @@ package de.amklee.monomovie.components
 import de.amklee.monomovie.R
 import de.amklee.monomovie.Route
 import de.amklee.monomovie.dto.JsCall
+import de.amklee.monomovie.util.HtmlElement
 import de.amklee.monomovie.util.href
 import io.ktor.resources.serialization.ResourcesFormat
 import kotlin.uuid.Uuid
 import kotlinx.html.*
 
-@HtmlTagMarker
+@HtmlElement
 context(resourcesFormat: ResourcesFormat)
 inline fun HTML.HtmlTemplate(title: String, searchTitle: String = "", shareId: Uuid? = null, body: FlowContent.() -> Unit) {
     val title: String = if (title.endsWith("Monomovie")) title else "$title - Monomovie"
@@ -54,7 +55,7 @@ inline fun HTML.HtmlTemplate(title: String, searchTitle: String = "", shareId: U
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 context(resourcesFormat: ResourcesFormat)
 fun FlowContent.NavBar(searchTitle: String = "", shareId: Uuid? = null) {
     nav(classes = "navbar") {
@@ -108,7 +109,7 @@ fun FlowContent.NavBar(searchTitle: String = "", shareId: Uuid? = null) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 context(resourcesFormat: ResourcesFormat)
 fun FlowContent.SearchBar(title: String, shareId: Uuid? = null) {
     getForm(action = href(Route.Search(shareId = shareId)), classes = "control has-icons-left navbar-search") {
@@ -130,7 +131,7 @@ fun FlowContent.SearchBar(title: String, shareId: Uuid? = null) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun HEAD.LoadMmvClient() {
     script {
         type = "module"
@@ -143,7 +144,7 @@ fun HEAD.LoadMmvClient() {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.JsCall(call: JsCall) {
     script {
         type = "module"
@@ -153,7 +154,7 @@ fun FlowContent.JsCall(call: JsCall) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.IncludeSvgTemplates() {
     consumer.onTagContentUnsafe {
         for (resource in R.graphics.svgTemplates.index.values) {

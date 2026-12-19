@@ -2,11 +2,12 @@ package de.amklee.monomovie.components
 
 import de.amklee.monomovie.dto.JsCall
 import de.amklee.monomovie.dto.MovieItemUI
+import de.amklee.monomovie.util.HtmlElement
 import kotlinx.html.*
 import kotlinx.html.impl.dataset
 
 @OptIn(ExperimentalKotlinxHtmlApi::class)
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.MovieItem(movie: MovieItemUI, showOffers: Boolean = true, extraElements: FlowContent.() -> Unit = {}) {
     div(classes = "movie-item bookmark-container card") {
         id = "movie-item-${movie.id}"
@@ -75,14 +76,14 @@ fun FlowContent.MovieItem(movie: MovieItemUI, showOffers: Boolean = true, extraE
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun UL.MovieListItem(movie: MovieItemUI) {
     li(classes = "movie-list-item") {
         MovieItem(movie)
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun UL.WatchedMovieListItem(movie: MovieItemUI, dateLabel: String? = null) {
     li(classes = "watched-movie") {
         MoviePoster(
@@ -117,7 +118,7 @@ fun UL.WatchedMovieListItem(movie: MovieItemUI, dateLabel: String? = null) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun UL.MovieListSentinel() {
     li(classes = "movie-list-item") {
         id = "infinite-sentinel"
@@ -154,7 +155,7 @@ fun UL.MovieListSentinel() {
 }
 
 @OptIn(ExperimentalKotlinxHtmlApi::class)
-@HtmlTagMarker
+@HtmlElement
 fun UL.SelectableMovieListItem(movie: MovieItemUI) {
     li(classes = "movie-list-item") {
         val name = movie.id ?: ""

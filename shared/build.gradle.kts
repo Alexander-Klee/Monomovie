@@ -1,5 +1,4 @@
 import de.amklee.monomovie.*
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
@@ -44,5 +43,5 @@ kotlin {
 }
 
 tasks.withType<KotlinCompile> {
-    compilerOptions.freeCompilerArgs.add("-Xexplicit-context-arguments")
+    compilerOptions.freeCompilerArgs.addAll("-Xexplicit-context-arguments", "-Xexpect-actual-classes")
 }

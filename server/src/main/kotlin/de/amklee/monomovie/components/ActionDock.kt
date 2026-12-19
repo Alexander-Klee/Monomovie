@@ -1,8 +1,9 @@
 package de.amklee.monomovie.components
 
+import de.amklee.monomovie.util.HtmlElement
 import kotlinx.html.*
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.ActionDock(selection: Boolean = false, actions: DIV.() -> Unit) {
     div(classes = "action-dock") {
         attributes["role"] = "toolbar"
@@ -31,7 +32,7 @@ fun FlowContent.ActionDock(selection: Boolean = false, actions: DIV.() -> Unit) 
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.ActionDockSpacer() {
     div(classes = "action-dock-spacer")
 }

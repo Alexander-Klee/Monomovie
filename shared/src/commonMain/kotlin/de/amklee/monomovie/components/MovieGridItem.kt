@@ -2,12 +2,13 @@ package de.amklee.monomovie.components
 
 import de.amklee.monomovie.dto.JsCall
 import de.amklee.monomovie.dto.MovieItemUI
+import de.amklee.monomovie.util.HtmlElement
 import kotlinx.html.*
 import kotlinx.html.impl.dataset
 import kotlinx.html.title
 
 @OptIn(ExperimentalKotlinxHtmlApi::class)
-@HtmlTagMarker
+@HtmlElement
 fun UL.SelectableMovieGridItem(movie: MovieItemUI) {
     val movieId = movie.id ?: return
     li(classes = "movie-grid-item") {

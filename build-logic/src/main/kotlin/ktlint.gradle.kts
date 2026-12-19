@@ -19,7 +19,7 @@ tasks {
         group = "verification"
         inputs.files(inputFiles)
         outputs.dir(outputDir)
-        mainClass = "com.pinterest.ktlint.Main"
+        mainClass = "io.github.ktlint.core.Main"
         classpath(ktlint)
         args = listOf("--editorconfig=$editorconfig", "src/**/*.kt", "buildSrc/src/**/*.kt", "--reporter=plain?group_by_file")
         jvmArgs = listOf("--add-opens", "java.base/java.lang=ALL-UNNAMED")
@@ -29,7 +29,7 @@ tasks {
         group = "verification"
         inputs.files(inputFiles)
         outputs.dir(outputDir)
-        mainClass = "com.pinterest.ktlint.Main"
+        mainClass = "io.github.ktlint.core.Main"
         classpath(ktlint)
         args = listOf("--editorconfig=$editorconfig", "-F", "src/**/*.kt", "buildSrc/src/**/*.kt")
         jvmArgs = listOf("--add-opens", "java.base/java.lang=ALL-UNNAMED")

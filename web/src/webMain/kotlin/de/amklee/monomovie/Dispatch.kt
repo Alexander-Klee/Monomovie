@@ -2,20 +2,14 @@ package de.amklee.monomovie
 
 import de.amklee.monomovie.dto.JsCall
 import de.amklee.monomovie.util.MmvHttpClient
-import io.ktor.client.plugins.resources.request
+import io.ktor.client.plugins.resources.*
 import io.ktor.http.*
 import kotlinx.browser.document
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import org.w3c.dom.DocumentReadyState
-import org.w3c.dom.HTMLElement
-import org.w3c.dom.HTMLImageElement
-import org.w3c.dom.HTMLInputElement
-import org.w3c.dom.HTMLSpanElement
 import org.w3c.dom.LOADING
-import org.w3c.dom.NodeList
-import org.w3c.dom.get
 
 @OptIn(DelicateCoroutinesApi::class)
 fun JsCall.dispatch() {
