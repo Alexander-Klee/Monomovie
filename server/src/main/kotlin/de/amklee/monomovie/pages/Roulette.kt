@@ -5,6 +5,7 @@ import de.amklee.monomovie.components.*
 import de.amklee.monomovie.dto.*
 import de.amklee.monomovie.service.remote.JellyfinClient
 import de.amklee.monomovie.service.remote.ProvidenceApi
+import de.amklee.monomovie.util.HtmlElement
 import de.amklee.monomovie.util.LazyValue
 import de.amklee.monomovie.util.href
 import de.amklee.monomovie.util.hrefFull
@@ -83,7 +84,7 @@ data class RouletteCachedMovie(val movie: Movie, var votes: Int)
 
 infix fun Movie.withVotes(votes: Int) = RouletteCachedMovie(this, votes)
 
-@HtmlTagMarker
+@HtmlElement
 context(jellyfinItems: JellyfinItems, resourcesFormat: ResourcesFormat)
 fun FlowContent.RoulettePage(movies: Collection<RouletteCachedMovie>, shareId: Uuid?) {
     if (shareId != null) {
@@ -117,7 +118,7 @@ fun FlowContent.RoulettePage(movies: Collection<RouletteCachedMovie>, shareId: U
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 context(jellyfinItems: JellyfinItems, resourcesFormat: ResourcesFormat)
 fun FlowContent.SharedRouletteSelectionPage(movies: List<Movie>, shareId: Uuid) {
     SearchBar("")

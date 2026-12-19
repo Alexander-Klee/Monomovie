@@ -2,9 +2,10 @@ package de.amklee.monomovie.components
 
 import de.amklee.monomovie.R
 import de.amklee.monomovie.dto.JsCall
+import de.amklee.monomovie.util.HtmlElement
 import kotlinx.html.*
 
-@HtmlTagMarker
+@HtmlElement
 inline fun HTML.HtmlTemplate(title: String, body: FlowContent.() -> Unit) {
     val title: String = if (title.endsWith("Monomovie")) title else "$title - Monomovie"
     head {
@@ -49,7 +50,7 @@ inline fun HTML.HtmlTemplate(title: String, body: FlowContent.() -> Unit) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.NavBar() {
     nav(classes = "navbar") {
         h1 { +"Movies" }
@@ -63,7 +64,7 @@ fun FlowContent.NavBar() {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.MenuButton() {
     checkBoxInput(name = "menu-toggle", classes = "menu-toggle") {
         id = "menu-toggle"
@@ -79,7 +80,7 @@ fun FlowContent.MenuButton() {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun HEAD.LoadMmvClient() {
     script {
         type = "module"
@@ -92,7 +93,7 @@ fun HEAD.LoadMmvClient() {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.JsCall(call: JsCall) {
     script {
         type = "module"
@@ -102,7 +103,7 @@ fun FlowContent.JsCall(call: JsCall) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.IncludeSvgTemplates() {
     consumer.onTagContentUnsafe {
         for (resource in R.graphics.svgTemplates.index.values) {

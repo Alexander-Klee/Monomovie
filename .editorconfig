@@ -17,7 +17,7 @@ ktlint = disabled
 [*.{kt,kts}]
 ktlint_code_style = android_studio
 # https://pinterest.github.io/ktlint/latest/rules/standard/#function-naming
-ktlint_function_naming_ignore_when_annotated_with = HtmlTagMarker
+ktlint_function_naming_ignore_when_annotated_with = HtmlElement
 
 ktlint_standard_no-wildcard-imports = disabled
 ij_kotlin_allow_trailing_comma = true

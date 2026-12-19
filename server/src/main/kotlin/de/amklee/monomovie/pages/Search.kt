@@ -8,11 +8,12 @@ import de.amklee.monomovie.dto.JellyfinItems
 import de.amklee.monomovie.dto.MoreSearchResultsResponse
 import de.amklee.monomovie.dto.MovieItemUI
 import de.amklee.monomovie.service.CachedMovies
+import de.amklee.monomovie.util.HtmlElement
 import de.amklee.monomovie.util.href
 import io.ktor.resources.serialization.ResourcesFormat
 import kotlinx.html.*
 
-@HtmlTagMarker
+@HtmlElement
 context(resourcesFormat: ResourcesFormat)
 fun FlowContent.SearchBar(title: String) {
     div(classes = "search-bar") {
@@ -29,14 +30,14 @@ fun FlowContent.SearchBar(title: String) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 context(resourcesFormat: ResourcesFormat)
 fun FlowContent.EmptySearchPage() {
     SearchBar("")
     p { +"Please enter a title to search for." }
 }
 
-@HtmlTagMarker
+@HtmlElement
 context(resourcesFormat: ResourcesFormat)
 fun FlowContent.SearchPage(title: String) {
     SearchBar(title)
@@ -46,7 +47,7 @@ fun FlowContent.SearchPage(title: String) {
     SearchMovieList(title)
 }
 
-@HtmlTagMarker
+@HtmlElement
 context(jellyfinItems: JellyfinItems)
 fun MoreSearchResults(searchResults: CachedMovies.SearchResults): MoreSearchResultsResponse {
     if (searchResults.movies.isEmpty()) return MoreSearchResultsResponse("", mapOf(), false)

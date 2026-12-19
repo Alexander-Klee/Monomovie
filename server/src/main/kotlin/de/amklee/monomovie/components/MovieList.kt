@@ -4,6 +4,7 @@ import de.amklee.monomovie.Environment
 import de.amklee.monomovie.db.Watched
 import de.amklee.monomovie.dto.*
 import de.amklee.monomovie.pages.RouletteCachedMovie
+import de.amklee.monomovie.util.HtmlElement
 import java.time.format.DateTimeFormatter
 import kotlin.uuid.Uuid
 import kotlinx.datetime.toJavaLocalDateTime
@@ -17,7 +18,7 @@ operator fun MovieItemUI.Companion.invoke(movie: Movie) = MovieItemUI(
     jellyfinLogoLink = jellyfinItems.logoLink,
 )
 
-@HtmlTagMarker
+@HtmlElement
 inline fun FlowContent.MovieList(vararg calls: JsCall, body: UL.() -> Unit) {
     script {
         type = "module"
@@ -31,7 +32,7 @@ inline fun FlowContent.MovieList(vararg calls: JsCall, body: UL.() -> Unit) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.SearchMovieList(title: String) = MovieList(
     JsCall.SetupSse(SseEvent.Mode.SEARCH),
     JsCall.SetupSearchInfiniteScroll(title),
@@ -42,7 +43,7 @@ fun FlowContent.SearchMovieList(title: String) = MovieList(
 
 private val dateFormatter = DateTimeFormatter.ofPattern("dd. MMMM yyyy")
 
-@HtmlTagMarker
+@HtmlElement
 context(jellyfinItems: JellyfinItems)
 fun FlowContent.WatchedMovieList(movies: List<Watched.Item>) = MovieList(
     JsCall.SetupSse(SseEvent.Mode.WATCHED),
@@ -61,7 +62,7 @@ fun FlowContent.WatchedMovieList(movies: List<Watched.Item>) = MovieList(
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 context(jellyfinItems: JellyfinItems)
 fun FlowContent.SelectableMovieList(movies: List<Movie>) = MovieList(
     JsCall.SetupSse(SseEvent.Mode.OVERVIEW),
@@ -72,7 +73,7 @@ fun FlowContent.SelectableMovieList(movies: List<Movie>) = MovieList(
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 context(jellyfinItems: JellyfinItems)
 fun FlowContent.RouletteMovieList(movies: Collection<RouletteCachedMovie>, shareId: Uuid?) = MovieList(
     if (shareId == null) {

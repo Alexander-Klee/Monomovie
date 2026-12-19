@@ -10,7 +10,7 @@ import kotlinx.html.impl.dataset
 import kotlinx.html.li
 import kotlinx.html.title
 
-@HtmlTagMarker
+@HtmlElement
 fun UL.OfferItem(offer: OfferItemUI) {
     val offerName = offer.name ?: "Unknown Title"
     li(classes = "offer-item") {
@@ -26,7 +26,7 @@ fun UL.OfferItem(offer: OfferItemUI) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.OfferList(offers: List<OfferItemUI>, extraElements: FlowContent.() -> Unit = {}) {
     ul(classes = "offer-list") {
         for (offer in offers) OfferItem(offer)
@@ -35,7 +35,7 @@ fun FlowContent.OfferList(offers: List<OfferItemUI>, extraElements: FlowContent.
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 private fun FlowContent.MoreOffersButton(movie: MovieItemUI) {
     val movieId = movie.id ?: return
     val offersLink = "/offers/$movieId"
@@ -45,13 +45,13 @@ private fun FlowContent.MoreOffersButton(movie: MovieItemUI) {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 private fun FlowContent.SimpleLink(target: String?, classes: String = "no-link-style", content: FlowContent.() -> Unit) {
     if (target.isNullOrBlank()) return
     a(href = target, classes = classes) { content() }
 }
 
-@HtmlTagMarker
+@HtmlElement
 private fun FlowContent.SimpleLinkNewTab(target: String?, classes: String = "no-link-style", content: FlowContent.() -> Unit) {
     if (target.isNullOrBlank()) return
     a(href = target, target = "_blank", classes = classes) {
@@ -60,7 +60,7 @@ private fun FlowContent.SimpleLinkNewTab(target: String?, classes: String = "no-
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 private fun FlowContent.Ratings(movie: MovieItemUI) {
     fun formatScore(score: Float): String = score.toString(precision = 1)
 
@@ -104,7 +104,7 @@ fun formatTime(duration: Duration): String {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.YearDurationInfo(movie: MovieItemUI) {
     val releaseYear = movie.originalReleaseYear
     val runtime = movie.runtime
@@ -127,7 +127,7 @@ fun FlowContent.YearDurationInfo(movie: MovieItemUI) {
 }
 
 @OptIn(ExperimentalKotlinxHtmlApi::class)
-@HtmlTagMarker
+@HtmlElement
 fun FlowContent.MovieItem(movie: MovieItemUI, showOffers: Boolean = true, extraElements: FlowContent.() -> Unit = {}) {
     div(classes = "movie-item bookmark-container") {
         id = "movie-item-${movie.id}"
@@ -199,7 +199,7 @@ fun FlowContent.MovieItem(movie: MovieItemUI, showOffers: Boolean = true, extraE
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun UL.MovieListItem(movie: MovieItemUI) {
     li(classes = "movie-list-item") {
         MovieItem(movie)
@@ -207,7 +207,7 @@ fun UL.MovieListItem(movie: MovieItemUI) {
 }
 
 @OptIn(ExperimentalKotlinxHtmlApi::class)
-@HtmlTagMarker
+@HtmlElement
 fun UL.MovieListSentinel() {
     li(classes = "movie-list-item") {
         id = "infinite-sentinel"
@@ -233,7 +233,7 @@ fun UL.MovieListSentinel() {
     }
 }
 
-@HtmlTagMarker
+@HtmlElement
 fun UL.SelectableMovieListItem(movie: MovieItemUI) {
     li(classes = "movie-list-item") {
         val name = movie.id ?: ""
@@ -250,7 +250,7 @@ fun UL.SelectableMovieListItem(movie: MovieItemUI) {
 }
 
 @OptIn(ExperimentalKotlinxHtmlApi::class)
-@HtmlTagMarker
+@HtmlElement
 fun UL.RouletteMovieListItem(movie: MovieItemUI, count: Int = 1) {
     li(classes = "movie-list-item") {
         id = "roulette-${movie.id}"
